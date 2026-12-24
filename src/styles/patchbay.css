@@ -129,7 +129,7 @@
 .pin { display: flex; align-items: center; gap: 0.45rem; padding: 0 0.4rem; border: 0; background: none; font-family: var(--mono); font-size: 0.8125rem; letter-spacing: -0.02em; text-align: left; white-space: nowrap; color: var(--ink); }
 .pin i { flex: none; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle, var(--ink) 0 40%, #a9a48a 44%); }
 .pin[aria-pressed='true'] i { background: radial-gradient(circle at 36% 30%, #7a7868, #1a1a1a 46%); box-shadow: 0 2px 2px rgb(0 0 0 / 0.35); }
-.pin[aria-pressed='false'] { color: #6a654a; }
+.pin[aria-pressed='false'] { color: #5a563f; }
 .pin:hover { background: rgb(17 17 15 / 0.1); }
 .pin[data-used] { background: var(--ink); color: var(--ivory-light); }
 .pin[data-used] i { box-shadow: 0 0 0 1px #6b6957; }
