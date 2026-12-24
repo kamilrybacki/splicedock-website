@@ -17,7 +17,9 @@ Firefox and WebKit, axe, and Lighthouse with at least 95 in every category.
    `docs/SEO.md` rests on current public sources instead.
 3. After the launch, change the addresses in the `splicedock` repository that still name `github.io`
    (last step in `docs/DEPLOYMENT.md`).
-4. Look at the open Dependabot pull requests. Nobody has merged one yet.
+4. Decide whether the documentation should open in its dark theme. It opens in the light one today, while the site
+   and the admin UI are dark, so the first click on **Docs** turns the lights on. The setting is in `splicedock`.
+5. Look at the open Dependabot pull requests. Nobody has merged one yet.
 
 ## Rules that are easy to break
 
@@ -26,7 +28,9 @@ Firefox and WebKit, axe, and Lighthouse with at least 95 in every category.
 - `src/data/splicedock.yaml` is shown on the page, which says that Splicedock accepts it. `npm run record` in
   `lab/` starts a real gateway with it.
 - Blurred shadows and `clip-path` do not go on anything that contains a moving part. Safari redraws them for every
-  frame of the signal, see `.device` and `.face::before` in `src/styles/patchbay.css`.
+  frame of the signal, see `.face::before` in `src/styles/patchbay.css`.
+- The colours in `src/styles/tokens.css` are the admin UI's own. Change them there when the product changes, and
+  use neutral greys everywhere except on the faceplate.
 - The install commands are run as shown, from an empty folder, by `.github/workflows/outside.yml`. Change the
   page and that workflow tells you whether they still work.
 - Colour means a decision. Nothing else on the page gets cyan, amber or coral.
