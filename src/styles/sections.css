@@ -170,7 +170,7 @@ html.js .player li:not(:has([aria-current])) p { display: none; }
 .questions summary::-webkit-details-marker { display: none; }
 /* A jack that takes a plug when the answer opens. */
 .questions summary::after { content: ''; flex: none; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, #060606 0 32%, #6a695f 35% 44%, #35352f 48%); transition: background-color 0.15s; }
-.questions details[open] summary::after { background: radial-gradient(circle at 38% 32%, #fff, var(--ivory) 30% 52%, #35352f 56%); }
+.questions details[open] summary::after { background: radial-gradient(circle at 41% 38%, #fff, transparent 24%), radial-gradient(circle, var(--ivory) 0 44%, #35352f 48%); }
 .questions summary:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .answer { display: grid; gap: 0.8rem; max-width: 44rem; padding-bottom: 1.5rem; color: var(--chalk-2); }
 @media (min-width: 60rem) { .questions { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); } }
