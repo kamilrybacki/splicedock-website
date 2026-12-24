@@ -22,7 +22,7 @@ ${page('Troubleshooting', 'troubleshooting', 'connection, catalog, policy and YA
 
 ## Configure
 
-- [Annotated configuration](${REPO}/blob/main/splicedock.example.yaml): every option with comments
+- [Annotated configuration](${REPO}/blob/main/splicedock.example.yaml): a longer example with comments
 ${page('Backends and tools', 'tools', 'MCP servers, HTTP APIs and command-line tools')}
 ${page('Profiles', 'profiles', 'which agent sees which tools')}
 ${page('Backend credentials', 'credentials', 'environment, Vault and minted tokens')}

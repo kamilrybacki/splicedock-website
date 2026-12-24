@@ -2,7 +2,8 @@
 
 ## When Splicedock releases a new version
 
-1. Record the answers again, see [`lab/README.md`](../lab/README.md):
+1. Record the answers again, see [`lab/README.md`](../lab/README.md). This also checks that the new version still
+   accepts the config file on the page:
 
    ```bash
    cd lab && npm install splicedock@NEW_VERSION --save-exact && npm run record
@@ -12,10 +13,9 @@
    Delete the old recording.
 3. Run `npm test`. If it fails, the product answers differently now. Change `src/sim/gateway.ts`, never the
    recording.
-4. Check that `src/data/splicedock.yaml` still loads: the lab uses the same rules, so a config error shows there.
-5. Read the changelog against [`PRODUCT-FACTS.md`](PRODUCT-FACTS.md) and correct the page where needed.
-6. If the approval queue or the Guard page changed, take new screenshots, see below.
-7. `npm run build && npm run images`, look at `public/social.png`, commit, deploy.
+4. Read the changelog against [`PRODUCT-FACTS.md`](PRODUCT-FACTS.md) and correct the page where needed.
+5. If the approval queue or the Guard page changed, take new screenshots, see below.
+6. `npm run build && npm run images`, look at `public/social.png`, commit, deploy.
 
 ## Changing the page
 

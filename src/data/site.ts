@@ -14,6 +14,6 @@ export const DESCRIPTION =
 
 /** One self-contained definition, used in structured data and llms.txt. */
 export const DEFINITION =
-  'Splicedock is an open-source, self-hosted MCP gateway. AI agents such as Claude Code and Codex connect to one endpoint, and Splicedock decides which MCP servers, HTTP APIs, command-line tools and skills each agent can use, checks the arguments of every call, holds selected calls for human approval, adds credentials that the agent never sees and keeps an audit log.';
+  'Splicedock is an open-source, self-hosted MCP gateway. AI agents such as Claude Code and Codex connect to one endpoint, and Splicedock decides which MCP servers, HTTP APIs, command-line tools and skills each agent can use, checks arguments against your rules, holds selected calls for human approval, adds credentials without giving them to the agent and keeps an audit log.';
 
 export const docs = (page = '', hash = '') => `${DOCS}/${page ? `${page}.html` : ''}${hash ? `#${hash}` : ''}`;

@@ -19,7 +19,7 @@ export const QUESTIONS: readonly Question[] = [
   },
   {
     q: 'Which agents can connect?',
-    a: `<p>Any MCP client that supports Streamable HTTP and an Authorization header. The recordings on this page use Claude Code and Codex. Cursor accepts the same two settings in its <code>mcp.json</code>. Pi and your own agents can connect with any MCP client library. ${a(docs('connect', 'client'), 'How to connect a client')}.</p>`,
+    a: `<p>Any MCP client that supports Streamable HTTP and an Authorization header. The recordings on this page use Claude Code and Codex. Cursor and Pi take the same address and header in their <code>mcp.json</code>, and your own agent can use any MCP client library. ${a(docs('connect', 'client'), 'How to connect a client')}.</p>`,
   },
   {
     q: 'How do I limit which tools an agent can use?',
@@ -27,7 +27,7 @@ export const QUESTIONS: readonly Question[] = [
   },
   {
     q: 'How do I keep API keys out of mcp.json?',
-    a: `<p>The agent only holds a token for the gateway. Keys for the tools stay behind it: Splicedock reads them from the environment or from Vault, or gets a short-lived token for the profile, and adds them when the call leaves. If a command prints a secret that was injected, it is removed from the output. ${a(docs('credentials'), 'Credentials')}.</p>`,
+    a: `<p>The agent only holds a token for the gateway. Keys for the tools stay behind it: Splicedock reads them from the environment or from Vault, or gets a short-lived token for the profile, and adds them when the call leaves. If a command such as <code>gh</code> prints the injected secret as it is, it is removed from the output. ${a(docs('credentials'), 'Credentials')}.</p>`,
   },
   {
     q: 'What happens while a call waits for approval?',
@@ -35,11 +35,11 @@ export const QUESTIONS: readonly Question[] = [
   },
   {
     q: 'Do too many tools fill up the context?',
-    a: `<p>They can, because many clients load every tool definition into the context. Profiles help: each agent sees only the tools on its list. Code Mode goes further. The agent writes a short script, the gateway runs it in a sandbox with access to that agent’s tools, and only the result goes back. ${a(docs('code-mode'), 'Code Mode')}.</p>`,
+    a: `<p>They can, because many clients load every tool definition into the context. Profiles help: each agent sees only the tools on its list. Code Mode saves context in another way: the agent writes a short script, the gateway runs it in a sandbox with access to that agent’s tools, and only the result and a short list of the calls go back. The tool list itself stays the same. ${a(docs('code-mode'), 'Code Mode')}.</p>`,
   },
   {
     q: 'Can a gateway stop prompt injection or tool poisoning?',
-    a: `<p>It can reduce the damage, not rule it out. Profiles limit what a tricked agent can reach, policies limit the arguments, and approvals put a person in front of the calls you choose. MCP Guard adds a review of each MCP server’s tool descriptions and a search for secrets in what goes in and out. No filter recognises every attack, so start with narrow profiles.</p>`,
+    a: `<p>It can reduce the damage, not rule it out. Profiles limit what a tricked agent can reach, policies limit the arguments, and approvals put a person in front of the calls you choose. If you turn it on, MCP Guard adds a review of each MCP server’s tool descriptions and a search for common secret formats in what goes in and out. No filter recognises every attack, so start with narrow profiles.</p>`,
   },
   {
     q: 'What does it need to run?',
@@ -47,7 +47,7 @@ export const QUESTIONS: readonly Question[] = [
   },
   {
     q: 'What does the audit log contain?',
-    a: `<p>Time, tool, decision, the rule that decided and the number of arguments. The arguments themselves are not written down, because they may contain private data. Metrics are available for Prometheus and traces over OTLP. ${a(docs('observability'), 'Observability')}.</p>`,
+    a: `<p>The time, the tool, the decision, the rule, if one decided, and the number of arguments. The arguments themselves are left out, because they may contain private data. A call that waits for approval is stored with its arguments, so that you can review it. Metrics are available for Prometheus and traces over OTLP. ${a(docs('observability'), 'Observability')}.</p>`,
   },
   {
     q: 'Is it free, and who maintains it?',

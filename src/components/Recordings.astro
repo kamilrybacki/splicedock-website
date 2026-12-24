@@ -7,6 +7,7 @@ const spoken = (s: number) => (s < 90 ? `${s} seconds` : `${Math.floor(s / 60)} 
 ---
 <section class="recordings wrap" id="recordings" aria-labelledby="recordings-title">
   <h2 id="recordings-title">Real agents using it</h2>
+  <p class="recordings-note">Terminal recordings from the documentation. Some have their pauses shortened.</p>
   <div class="player" data-player>
     <div class="monitor">
       <video controls playsinline preload="none" width={first.width} height={first.height} poster={`/demos/${first.id}.webp`} aria-label={first.alt} data-video>

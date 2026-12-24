@@ -58,6 +58,11 @@ server:
   consent:
     rp_id: example.com
     origin: https://splicedock.example.com
+    hardware_roots:
+      - |
+        -----BEGIN CERTIFICATE-----
+        root certificate of your security key's maker
+        -----END CERTIFICATE-----
 
 mcp_guard:
   enabled: true

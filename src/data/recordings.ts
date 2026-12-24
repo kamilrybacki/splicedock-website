@@ -17,7 +17,7 @@ export const RECORDINGS: readonly Recording[] = [
   {
     id: 'code-mode',
     title: 'Code Mode: 246 tools, four lines back',
-    text: 'Claude Code sends one short script. It runs in a sandbox inside the gateway, reads the whole tool list there and returns four lines, so the definitions of 246 tools never enter the model’s context.',
+    text: 'Claude Code sends one short script. It runs in a sandbox inside the gateway, reads the whole tool list there and sends back a summary of four lines instead of the list.',
     alt: 'Claude Code answers with a four-line summary: 246 tools in total, 83 of them from Grafana.',
     seconds: 30,
     width: 1344,
@@ -40,7 +40,7 @@ export const RECORDINGS: readonly Recording[] = [
   {
     id: 'skill-hints',
     title: 'Codex finds the right runbook by itself',
-    text: 'Asked whether the disk is full, Codex sees that the disk tool points to a skill, reads that runbook first and answers in the format it asks for.',
+    text: 'With skill hints switched on, a tool can point to a skill. Asked whether the disk is full, Codex follows the hint, reads the runbook first and answers in the format it asks for.',
     alt: 'Codex reports a full disk in a table and notes that it was checked with the disk-report runbook.',
     seconds: 62,
     width: 1280,
@@ -63,7 +63,7 @@ export const RECORDINGS: readonly Recording[] = [
   {
     id: 'agent-install',
     title: 'Codex installs Splicedock on an empty machine',
-    text: 'One prompt. Codex asks how you want to run it, installs the package, checks it with a real call and connects itself. Pauses are shortened.',
+    text: 'One prompt. Codex asks how you want to run it, installs the package, checks it with a real call and connects itself.',
     alt: 'Codex asks whether to install Splicedock from npm, as a container or from source.',
     seconds: 143,
     width: 1280,

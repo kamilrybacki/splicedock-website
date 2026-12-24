@@ -34,8 +34,9 @@ This stops anyone else from using `splicedock.dev` or its subdomains on GitHub P
 ### 3. Set up Pages and publish
 
 1. Repository **Settings > Pages > Build and deployment > Source**: choose **GitHub Actions**.
-2. On the same page, **Custom domain**: enter `splicedock.dev` and save. If the field is not there yet, do
-   step 3 first. A `CNAME` file is not needed: GitHub ignores it when the source is GitHub Actions.
+2. On the same page, **Custom domain**: enter `splicedock.dev` and save. If the field is not there yet, run
+   the workflow first and come back. A `CNAME` file is not needed: GitHub ignores it when the source is
+   GitHub Actions.
 3. **Actions > Deploy > Run workflow**, on `main`.
 
 ### 4. Point the domain at GitHub

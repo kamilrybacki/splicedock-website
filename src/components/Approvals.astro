@@ -5,21 +5,21 @@ import { VERSION, docs } from '../data/site';
   <div class="approvals-text">
     <h2 id="approvals-title">Approvals happen outside the agent</h2>
     <p>
-      A held call goes to a queue that the agent can wait on but not answer. You see the exact arguments and the rule that stopped it, on
-      whatever screen is nearest.
+      A held call goes to a queue that the agent can wait on but not answer. You see the rule that stopped it and the command, or a preview
+      of the arguments with secrets masked.
     </p>
     <dl>
       <div>
         <dt>You approve one call</dt>
-        <dd>The same agent, the same arguments, the same working directory, once, within ten minutes. If the agent changes a digit, it has to ask again.</dd>
+        <dd>The same agent and the same arguments, once, within ten minutes of the request. If the agent changes a digit, it has to ask again.</dd>
       </div>
       <div>
         <dt>Some calls need a key in your hand</dt>
-        <dd>Set <code>require_strong</code> for a tool and a tap is not enough. It takes a hardware security key, and passkeys that sync between devices are refused.</dd>
+        <dd>Set <code>require_strong</code> for a tool and a tap is not enough. It takes a hardware security key that you registered, from a maker you accept. Passkeys that sync between devices are refused.</dd>
       </div>
       <div>
-        <dt>You can trace it later</dt>
-        <dd>The audit log keeps the time, the tool, the rule and the decision. It leaves the arguments out, because they may be private.</dd>
+        <dt>The outcome is logged</dt>
+        <dd>The audit log keeps the time, tool, rule and decision of about the latest 2,000 entries. Commands that were allowed are in it if you set <code>audit: true</code>.</dd>
       </div>
     </dl>
     <p><a href={docs('policies', 'approval')}>How approvals work</a></p>

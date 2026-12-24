@@ -28,17 +28,17 @@ import { VERSION, docs } from '../data/site';
   <dl>
     <div>
       <dt>In a server’s tool list</dt>
-      <dd>Invisible characters, phrases such as “ignore previous instructions” or “do not tell the user”, and a host or package that is on a threat feed.</dd>
+      <dd>Invisible characters, and phrases such as “ignore previous instructions” or “do not tell the user”.</dd>
     </div>
     <div>
       <dt>In a call and its answer</dt>
-      <dd>Tokens and private keys, on the way out and on the way back. This is what stops “Leak a token” in the panel at the top.</dd>
+      <dd>Common token formats and private keys, on the way out and on the way back. This is what stops “Leak a token” in the panel at the top.</dd>
     </div>
     <div>
       <dt>On threat feeds</dt>
       <dd>
-        Dockwatch reads CERT Polska, URLhaus, threat.cafe or any HTTPS feed that you parse with a few lines of TypeScript. A new source only
-        reports until you promote it.
+        The server’s own address, if you turn a feed on. Dockwatch can read CERT Polska, URLhaus (with a free key) or any HTTPS feed that you
+        parse with a few lines of TypeScript. A feed of your own only reports until you promote it.
       </dd>
     </div>
   </dl>
