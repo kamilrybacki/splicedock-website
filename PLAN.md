@@ -21,8 +21,10 @@ patchbay you can use.
 - [x] Competitors, search and hosting research
 - [x] Patchbay engine and recorded answers
 - [x] Pass 1: composition, identity, order of the page
-- [ ] Pass 2: patchbay motion, recordings, phone layout
-- [ ] Pass 3: whole page, remove what is not needed
-- [ ] Head metadata, social image, icons, robots, sitemap, llms.txt, 404
-- [ ] Validators and CI, deployment workflow, DNS instructions
-- [ ] Browser tests at eight widths, axe, Lighthouse
+- [x] Pass 2: patchbay motion, recordings, phone layout
+- [x] Pass 3: whole page, remove what is not needed
+- [x] Head metadata, social image, icons, robots, sitemap, llms.txt, 404
+- [x] Validators and CI, deployment workflow, DNS instructions
+- [x] Browser tests at eight widths, axe, Lighthouse
+- [x] Every sentence on the page checked against the product's source, install commands run as shown
+- [ ] First deployment, waits for the owner: `docs/DEPLOYMENT.md`
