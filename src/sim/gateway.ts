@@ -130,7 +130,7 @@ export function route(agent: Agent, call: Call, options: Options = {}): Trace {
     add('profile', 'pass', count === 1 ? 'One skill on the list' : `${count} skills on the list`);
     add('policy', 'skip', 'Built in, no rules apply');
     add('approval', 'skip', 'Not needed');
-    add('guard', 'skip', 'Scanned when it was added');
+    add('guard', 'skip', 'Scanned before it was offered');
     add('credentials', 'skip', 'None needed');
     const skills = agent.skills.map((name) => ({ name, description: SKILLS[name], uri: `skill://${name}/SKILL.md` }));
     return {
@@ -145,12 +145,17 @@ export function route(agent: Agent, call: Call, options: Options = {}): Trace {
   if (call.id === 'run-script') {
     const skus = ['P-100', 'P-101', 'P-102'];
     const names = ['Desk lamp', 'Monitor arm', 'Cable tray'];
+    const answer = (result: readonly string[], status: 'ok' | 'error'): Answer => ({
+      isError: false,
+      text: JSON.stringify({ result, calls: skus.map(() => ({ name: 'catalog__lookup_product', status, duration_ms: 0 })) }),
+    });
     if (!pins.includes('catalog')) {
+      // The script itself runs. Each call inside it is refused, and it returns those refusals.
       add('profile', 'stop', 'catalog is off for this agent');
       return {
         outcome: 'stopped',
         stages,
-        answer: { isError: false, text: JSON.stringify({ result: skus.map(() => `Tool 'catalog__lookup_product' not found for profile '${agent.id}'`) }) },
+        answer: answer(skus.map(() => `Tool 'catalog__lookup_product' not found for profile '${agent.id}'`), 'error'),
         audit: [],
         received: [],
       };
@@ -163,13 +168,7 @@ export function route(agent: Agent, call: Call, options: Options = {}): Trace {
     return {
       outcome: 'done',
       stages,
-      answer: {
-        isError: false,
-        text: JSON.stringify({
-          result: skus.map((sku, i) => `${sku}: ${names[i]}`),
-          calls: skus.map(() => ({ name: 'catalog__lookup_product', status: 'ok', duration_ms: 0 })),
-        }),
-      },
+      answer: answer(skus.map((sku, i) => `${sku}: ${names[i]}`), 'ok'),
       audit: skus.map(() => ({ tool: 'catalog', decision: 'allow', rule: 'lookup_product', argv_len: 1 })),
       received: skus.map((sku) => `lookup_product ${JSON.stringify({ sku })}`),
     };
@@ -236,11 +235,7 @@ export function route(agent: Agent, call: Call, options: Options = {}): Trace {
     add('guard', 'skip', 'Only checks MCP servers');
   }
 
-  // 5. The credential joins the call on its way out. The agent never holds it.
-  const approvedAudit: AuditEntry[] =
-    options.decision === 'approved' && verdict.action === 'approval'
-      ? [{ tool: auditTool, decision: 'allow', rule: verdict.auditRule!, argv_len: argvLen }]
-      : [];
+  // 5. The credential joins the call on its way out. The agent is never given it.
   if (call.lane === 'cli') {
     add('credentials', 'pass', 'GH_TOKEN, minted for this profile');
     const text =
@@ -251,11 +246,13 @@ export function route(agent: Agent, call: Call, options: Options = {}): Trace {
       outcome: 'done',
       stages,
       answer: { isError: false, text },
-      audit: [...approvedAudit, { tool: auditTool, decision: 'allow', argv_len: argvLen }],
+      audit: [{ tool: auditTool, decision: 'allow', argv_len: argvLen }],
       received: [`gh ${argv.join(' ')}`, `GH_TOKEN=${MASK}`],
     };
   }
   if (call.id === 'send-payment') {
+    // Argument rules log the approval as well as the call. Rules for commands log only the call.
+    const approvedAudit: AuditEntry[] = verdict.action === 'approval' ? [{ tool: auditTool, decision: 'allow', rule: verdict.auditRule!, argv_len: argvLen }] : [];
     add('credentials', 'pass', 'Bearer key, read from Vault');
     return {
       outcome: 'done',

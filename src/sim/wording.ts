@@ -7,7 +7,10 @@ import type { Trace } from './gateway';
 export function summary(agent: Agent, call: Call, trace: Trace, args: Readonly<Record<string, unknown>>): string {
   const last = trace.stages.at(-1)!;
   if (trace.outcome === 'stopped') {
-    if (last.stage === 'profile') return `Stopped. For ${agent.id === 'support-bot' ? 'this agent' : agent.label}, ${call.pin === 'code mode' ? 'Code Mode is off' : 'that tool does not exist'}.`;
+    if (last.stage === 'profile') {
+      if (!trace.answer.isError) return 'Stopped. The script ran, but catalog is off for this agent.';
+      return `Stopped. For ${agent.id === 'support-bot' ? 'this agent' : agent.label}, ${call.pin === 'code mode' ? 'Code Mode is off' : 'that tool does not exist'}.`;
+    }
     if (last.stage === 'policy') return 'Stopped. A deny rule matched, so gh never started.';
     return 'Stopped. The note contains a GitHub token.';
   }
@@ -63,7 +66,7 @@ export function response(call: Call, agent: Agent, trace: Trace): string {
 
 export function transcript(agent: Agent, call: Call, args: Readonly<Record<string, unknown>>, trace: Trace, held?: Trace): Line[] {
   const ask: Line = { from: 'agent', text: request(call, args) };
-  const wait: Line = { from: 'agent', text: `approvals__wait {"id": "${ID}"}` };
+  const wait: Line = { from: 'agent', text: `approvals__wait {"id": "${ID}", "timeout_s": 120}` };
   if (trace.outcome === 'held') return [ask, { from: 'gateway', text: response(call, agent, trace) }, wait];
   if (held) {
     const first: Line[] = [ask, { from: 'gateway', text: response(call, agent, held) }, wait];

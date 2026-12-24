@@ -9,17 +9,20 @@ npm ci
 npm run record
 ```
 
-The recorder starts the gateway and the stubs on localhost, sends every call as every agent, approves and
-rejects the payments, and writes `tests/fixtures/recorded-<version>.json`. `npm test` in the repository root
-then checks that `src/sim/gateway.ts` gives the same answers, the same audit entries and the same calls to
-the tools.
+It first starts the gateway with `src/data/splicedock.yaml`, the file that the website shows, because the page
+says that Splicedock accepts it. Then it starts the panel's configuration with the stubs on localhost, sends
+every call as every agent, approves and rejects the calls that wait, and writes
+`tests/fixtures/recorded-<version>.json`. `npm test` in the repository root then checks that
+`src/sim/gateway.ts` gives the same answers, the same audit entries and the same calls to the tools.
 
 | File | What it is |
 | --- | --- |
-| `splicedock.yaml` | The panel's rules. `@LAB@` becomes this folder. |
+| `splicedock.yaml` | The panel's rules. `@LAB@` becomes this folder, `@ROOT@` the certificate of the security key's maker. |
 | `backends.mjs` | Stub payment and billing APIs, two MCP servers and a Vault with made-up keys. |
 | `bin/gh`, `mint-gh.mjs` | A stub `gh` and a helper that mints a made-up token for it. |
 | `skills/` | Two small skills. |
+| `security-key.mjs` | A security key made of software, to approve `gh repo delete`. New certificates on every run. |
+| `check-page-config.mjs` | Starts the gateway with the file on the page. |
 | `record.mjs` | The recorder. |
 
 ## When Splicedock releases a new version
@@ -28,6 +31,3 @@ the tools.
 2. Set `VERSION` and `RELEASED` in `src/data/site.ts`, and the file name in `tests/unit/gateway.test.ts`.
 3. Run `npm test`. A failing test means the product changed how it answers. Change `src/sim/gateway.ts`, not
    the recording.
-
-What the lab cannot record: approving `repo delete` needs a hardware security key, so the answer after that
-approval is the stub's own text.

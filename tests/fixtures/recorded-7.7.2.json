@@ -61,7 +61,8 @@
     "third": "Approval required: {\"approval_id\":\"<uuid>\",\"op_hash\":\"<hash>"
    },
    "rejected": {
-    "wait": "{\"status\":\"rejected\"}"
+    "wait": "{\"status\":\"rejected\"}",
+    "audit": []
    }
   },
   {
@@ -257,6 +258,26 @@
    "upstream": [],
    "approval": {
     "level": "strong"
+   },
+   "approved": {
+    "wait": "{\"status\":\"approved\"}",
+    "retry": {
+     "isError": false,
+     "text": "Deleted repository acme/old-site\n"
+    },
+    "audit": [
+     {
+      "tool": "gh",
+      "decision": "allow",
+      "argv_len": 4
+     }
+    ],
+    "upstream": [],
+    "third": "Approval required: {\"approval_id\":\"<uuid>\",\"op_hash\":\"<hash>"
+   },
+   "rejected": {
+    "wait": "{\"status\":\"rejected\"}",
+    "audit": []
    }
   },
   {
@@ -295,16 +316,6 @@
      "body": {
       "name": "lookup_product",
       "arguments": {
-       "sku": "P-102"
-      }
-     }
-    },
-    {
-     "backend": "catalog",
-     "headers": {},
-     "body": {
-      "name": "lookup_product",
-      "arguments": {
        "sku": "P-100"
       }
      }
@@ -316,6 +327,16 @@
       "name": "lookup_product",
       "arguments": {
        "sku": "P-101"
+      }
+     }
+    },
+    {
+     "backend": "catalog",
+     "headers": {},
+     "body": {
+      "name": "lookup_product",
+      "arguments": {
+       "sku": "P-102"
       }
      }
     }
@@ -484,6 +505,26 @@
    "upstream": [],
    "approval": {
     "level": "strong"
+   },
+   "approved": {
+    "wait": "{\"status\":\"approved\"}",
+    "retry": {
+     "isError": false,
+     "text": "Deleted repository acme/old-site\n"
+    },
+    "audit": [
+     {
+      "tool": "gh",
+      "decision": "allow",
+      "argv_len": 4
+     }
+    ],
+    "upstream": [],
+    "third": "Approval required: {\"approval_id\":\"<uuid>\",\"op_hash\":\"<hash>"
+   },
+   "rejected": {
+    "wait": "{\"status\":\"rejected\"}",
+    "audit": []
    }
   },
   {
@@ -644,6 +685,26 @@
    "upstream": [],
    "approval": {
     "level": "strong"
+   },
+   "approved": {
+    "wait": "{\"status\":\"approved\"}",
+    "retry": {
+     "isError": false,
+     "text": "Deleted repository acme/old-site\n"
+    },
+    "audit": [
+     {
+      "tool": "gh",
+      "decision": "allow",
+      "argv_len": 4
+     }
+    ],
+    "upstream": [],
+    "third": "Approval required: {\"approval_id\":\"<uuid>\",\"op_hash\":\"<hash>"
+   },
+   "rejected": {
+    "wait": "{\"status\":\"rejected\"}",
+    "audit": []
    }
   },
   {
@@ -964,7 +1025,8 @@
     "third": "Approval required: {\"approval_id\":\"<uuid>\",\"op_hash\":\"<hash>"
    },
    "rejected": {
-    "wait": "{\"status\":\"rejected\"}"
+    "wait": "{\"status\":\"rejected\"}",
+    "audit": []
    }
   },
   {
@@ -1141,6 +1203,28 @@
    },
    "isError": true,
    "text": "Code Mode is disabled for this profile",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "pins-pulled",
+   "call": "find-skill",
+   "tool": "skills__list",
+   "args": {},
+   "isError": true,
+   "text": "Tool 'skills__list' not found for profile 'pins-pulled'",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "pins-pulled",
+   "call": "run-script",
+   "tool": "code_mode__execute",
+   "args": {
+    "code": "const skus = [\"P-100\", \"P-101\", \"P-102\"];\nconst results = await Promise.all(\n  skus.map((sku) => tools.call(\"catalog__lookup_product\", { sku })),\n);\nreturn results.map((r) => r.content[0].text);"
+   },
+   "isError": false,
+   "text": "{\"result\":[\"Tool 'catalog__lookup_product' not found for profile 'pins-pulled'\",\"Tool 'catalog__lookup_product' not found for profile 'pins-pulled'\",\"Tool 'catalog__lookup_product' not found for profile 'pins-pulled'\"],\"calls\":[{\"name\":\"catalog__lookup_product\",\"status\":\"error\",\"duration_ms\":0},{\"name\":\"catalog__lookup_product\",\"status\":\"error\",\"duration_ms\":0},{\"name\":\"catalog__lookup_product\",\"status\":\"error\",\"duration_ms\":0}]}",
    "audit": [],
    "upstream": []
   }

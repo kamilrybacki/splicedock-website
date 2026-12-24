@@ -7,6 +7,8 @@ server:
   consent:
     rp_id: example.com
     origin: https://splicedock.example.com
+    # The made-up maker from security-key.mjs. A real gateway lists real makers here.
+    hardware_roots: [@ROOT@]
 
 profiles:
   claude-code:
@@ -27,6 +29,10 @@ profiles:
   support-bot:
     tools: ["pay__*", "billing__*", "catalog__*"]
     skills: ["refund-runbook"]
+  # claude-code after someone pulled the catalog and skills pins.
+  pins-pulled:
+    tools: ["gh__*", "pay__*", "billing__*", "notes__*"]
+    enable_code_mode: true
 
 credential_providers:
   github-app:

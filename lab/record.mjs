@@ -3,7 +3,8 @@
 //
 //   npm ci && npm run record        writes ../tests/fixtures/recorded-<version>.json
 //
-// Nothing here talks to the internet: the payment API, billing API, MCP servers, Vault and gh are stubs.
+// Nothing here talks to the internet: the payment API, billing API, MCP servers, Vault and gh are stubs, and
+// the security key is a program.
 
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -12,19 +13,24 @@ import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+import { makeSecurityKey } from './security-key.mjs';
 
 const LAB = import.meta.dirname;
 const VERSION = JSON.parse(readFileSync(join(LAB, 'node_modules/splicedock/package.json'), 'utf8')).version;
 const ADMIN = 'http://127.0.0.1:18789';
 const MCP = new URL('http://127.0.0.1:18788/mcp');
 const ADMIN_TOKEN = 'lab-only-admin-token-lab-only-admin-token';
+// server.consent in splicedock.yaml.
+const CONSENT = { rpId: 'example.com', origin: 'https://splicedock.example.com' };
 // Assembled here so that no file holds something that looks like a real token.
 const SECRET = `ghp_${'A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8'}`;
 
 const data = mkdtempSync(join(tmpdir(), 'splicedock-lab-'));
 const log = join(data, 'backends.log');
 writeFileSync(log, '');
-writeFileSync(join(data, 'splicedock.yaml'), readFileSync(join(LAB, 'splicedock.yaml'), 'utf8').replaceAll('@LAB@', LAB));
+const securityKey = await makeSecurityKey(CONSENT);
+const config = readFileSync(join(LAB, 'splicedock.yaml'), 'utf8').replaceAll('@LAB@', LAB).replace('@ROOT@', JSON.stringify(securityKey.rootPem));
+writeFileSync(join(data, 'splicedock.yaml'), config);
 
 const env = {
   ...process.env,
@@ -80,6 +86,25 @@ await until('both MCP servers to be reviewed', async () => {
   return reviewed >= 2;
 });
 await sleep(3000);
+const registration = await admin('POST', '/api/v1/webauthn/register/options', {});
+await admin('POST', '/api/v1/webauthn/register/verify', { id: registration.id, label: 'lab', response: securityKey.register(registration) });
+
+/** Approves like a person would: one click, or the security key on the page behind the one-time link. */
+async function approve(id, level) {
+  if (level === 'weak') return admin('POST', `/api/v1/approvals/${id}/approve`, {});
+  const { data: link } = await admin('POST', `/api/v1/approvals/${id}/consent-link`, {});
+  const step = async (name, body) => {
+    const response = await fetch(`${ADMIN}${new URL(link.url).pathname}/${name}`, {
+      method: 'POST',
+      headers: { Origin: CONSENT.origin, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (!response.ok) throw new Error(`Security key, ${name}: ${response.status} ${await response.text()}`);
+    return response.json();
+  };
+  const challenge = await step('options', {});
+  return step('verify', { id: challenge.id, response: securityKey.touch(challenge) });
+}
 
 const SCRIPT = `const skus = ["P-100", "P-101", "P-102"];
 const results = await Promise.all(
@@ -140,28 +165,32 @@ async function observe(run) {
   };
 }
 
+const PROFILES = Object.fromEntries(['claude-code', 'codex', 'cursor', 'pi', 'support-bot'].map((name) => [name, Object.keys(CALLS)]));
+PROFILES['pins-pulled'] = ['find-skill', 'run-script'];
 const runs = [];
-for (const profile of ['claude-code', 'codex', 'cursor', 'pi', 'support-bot']) {
+for (const [profile, calls] of Object.entries(PROFILES)) {
   const token = await admin('POST', '/api/v1/profile-tokens', { profile, agent: profile, expires_in_seconds: 3600 });
   const client = new Client({ name: profile, version: '1.0.0' });
   await client.connect(new StreamableHTTPClientTransport(MCP, { requestInit: { headers: { Authorization: `Bearer ${token.data.token}` } } }));
   const wait = async (id) => textOf(await client.callTool({ name: 'approvals__wait', arguments: { id, timeout_s: 5 } }));
 
-  for (const [call, [tool, args]] of Object.entries(CALLS)) {
+  for (const call of calls) {
+    const [tool, args] = CALLS[call];
     const send = () => client.callTool({ name: tool, arguments: args });
     const { raw, ...answer } = await observe(send);
     const run = { profile, call, tool, args: JSON.parse(scrub(JSON.stringify(args))), ...answer };
     const id = approvalId(raw);
-    if (id) run.approval = { level: /"level":"(\w+)"/.exec(raw)?.[1] };
-    if (id && call === 'send-payment') {
-      await admin('POST', `/api/v1/approvals/${id}/approve`, {});
+    if (id) {
+      run.approval = { level: /"level":"(\w+)"/.exec(raw)?.[1] };
+      await approve(id, run.approval.level);
       const approved = await wait(id);
       const { raw: _, isError, text, ...seen } = await observe(send);
       const third = await observe(send);
       const again = approvalId(third.raw);
       await admin('POST', `/api/v1/approvals/${again}/reject`, {});
       run.approved = { wait: approved, retry: { isError, text }, ...seen, third: third.text.slice(0, 60) };
-      run.rejected = { wait: await wait(again) };
+      const { raw: status, audit: afterwards } = await observe(() => client.callTool({ name: 'approvals__wait', arguments: { id: again, timeout_s: 5 } }));
+      run.rejected = { wait: status, audit: afterwards };
     }
     runs.push(run);
     console.log(profile.padEnd(12), call.padEnd(19), run.isError ? 'refused' : 'ok     ', run.text.replace(/\s+/g, ' ').slice(0, 90));

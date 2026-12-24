@@ -3,10 +3,15 @@
   "private": true,
   "type": "module",
   "description": "A real Splicedock with stub tools, used to record what the patchbay on the website should answer.",
-  "scripts": { "record": "node record.mjs" },
+  "scripts": {
+    "record": "node check-page-config.mjs && node record.mjs"
+  },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
+    "@peculiar/x509": "2.2.0",
+    "@simplewebauthn/server": "14.1.0",
     "express": "5.3.0",
+    "reflect-metadata": "0.2.2",
     "splicedock": "7.7.2",
     "zod": "4.6.7"
   }
