@@ -11,11 +11,12 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "node scripts/serve.mjs",
     "check": "astro check",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "validate": "node scripts/validate-seo.mjs && node scripts/check-links.mjs"
+    "validate": "html-validate \"dist/*.html\" && node scripts/validate-seo.mjs && node scripts/check-links.mjs",
+    "images": "node scripts/brand-images.mjs"
   },
   "repository": {
     "type": "git",

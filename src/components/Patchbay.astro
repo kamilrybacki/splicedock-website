@@ -1,5 +1,6 @@
 ---
 import '../styles/patchbay.css';
+import Crosspoints from './Crosspoints.astro';
 import Mark from './Mark.astro';
 import { AGENTS, CALLS, DEFAULT_AMOUNT, LANES, PAYMENT_RULE, PINS, STAGES } from '../sim/model';
 import { route } from '../sim/gateway';
@@ -8,7 +9,7 @@ import { received, summary, transcript } from '../sim/wording';
 import { VERSION } from '../data/site';
 
 // Rendered at build time as the finished first scenario: a payment waiting for approval. Without
-// JavaScript the drawing stays like this and the table below it covers the other calls.
+// JavaScript the drawing stays like this and the table in Crosspoints covers the other calls.
 const agent = AGENTS[0]!;
 const call = CALLS[0]!;
 const trace = route(agent, call);
@@ -130,9 +131,9 @@ const passed = (stage: string) => (['pass', 'skip'].includes(byStage[stage]?.sta
                       )}
                     </div>
                     <div class="path" aria-hidden="true">
-                      <span class="track lead"><i data-part={`lead-${stage}`} data-wave="out" style={`--p:${lit(stage)}`} /><i data-part={`lead-${stage}`} data-wave="back" style={`--p:${lit(stage)}`} /></span>
+                      <span class="track lead"><i data-part={`lead-${stage}`} data-wave="out" style={`--p:${lit(stage)}`} /><i data-part={`lead-${stage}`} data-wave="back" style={`--p:${lit(stage)}`} /><b data-part={`lead-${stage}`} data-wave="out" /><b data-part={`lead-${stage}`} data-wave="back" /></span>
                       <span class="contact"><i class="blade" /></span>
-                      <span class="track tail"><i data-part={`tail-${stage}`} data-wave="out" style={`--p:${passed(stage)}`} /><i data-part={`tail-${stage}`} data-wave="back" style={`--p:${passed(stage)}`} /></span>
+                      <span class="track tail"><i data-part={`tail-${stage}`} data-wave="out" style={`--p:${passed(stage)}`} /><i data-part={`tail-${stage}`} data-wave="back" style={`--p:${passed(stage)}`} /><b data-part={`tail-${stage}`} data-wave="out" /><b data-part={`tail-${stage}`} data-wave="back" /></span>
                     </div>
                     <p class="note" data-note>{byStage[stage]?.note ?? ''}</p>
                   </li>
@@ -167,12 +168,12 @@ const passed = (stage: string) => (['pass', 'skip'].includes(byStage[stage]?.sta
 
       <div class="readouts">
         <div class="screen agent-view">
-          <h3>The agent</h3>
+          <h3>What the agent sees</h3>
           <ol class="lines" data-transcript tabindex="0" aria-label="Conversation between the agent and the gateway">
             {transcript(agent, call, call.args, trace).map((line, i) => <li data-from={line.from} data-last={i === 1 ? '' : undefined}>{line.text}</li>)}
           </ol>
           <label class="amount needs-js" data-amount>
-            <span>Amount <output data-amount-value>{DEFAULT_AMOUNT}</output></span>
+            <span>Amount <b data-amount-value>{DEFAULT_AMOUNT}</b></span>
             <input type="range" min="10" max="500" step="10" value={DEFAULT_AMOUNT} style={`--limit:${(PAYMENT_RULE.gt - 10) / 490}`} />
           </label>
         </div>
@@ -190,11 +191,13 @@ const passed = (stage: string) => (['pass', 'skip'].includes(byStage[stage]?.sta
         </div>
 
         <div class="screen tool-view">
-          <h3>The tool</h3>
+          <h3>What the tool gets</h3>
           <pre data-received tabindex="0" aria-label="What the tool received">{received(call, trace)}</pre>
         </div>
       </div>
     </div>
+
+    <Crosspoints />
   </div>
   <p class="sr" aria-live="polite" data-announce></p>
 </section>

@@ -1,11 +1,11 @@
 ---
 import { docs } from '../data/site';
-interface Props { code: string; text?: string; link?: [string, string] }
+interface Props { code: string; text?: string; link?: [string, string, string?] }
 const { code, text, link } = Astro.props;
 // The lines the notes talk about.
 const MARKED = /^\s+(tools: \[|token: \{|command: gh|when: |action: approval|deny_subcommands|approval_subcommand_paths|- \{ name: GH_TOKEN)/;
 ---
 <div class="block">
   <pre tabindex="0"><code>{code.split('\n').map((line) => <span class:list={['l', MARKED.test(line) && 'marked']}>{line}{'\n'}</span>)}</code></pre>
-  {text && <p>{text} {link && <a href={docs(link[0])}>{link[1]}</a>}</p>}
+  {text && <p>{text} {link && <a href={docs(link[0], link[2])}>{link[1]}</a>}</p>}
 </div>

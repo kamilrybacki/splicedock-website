@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { docs } from '../data/site';
+import '../styles/sections.css';
+import '../styles/lost.css';
+---
+<Base title="Page not found | Splicedock" description="There is no page at this address on splicedock.dev.">
+  <a class="skip" href="#main">Skip to content</a>
+  <Header home={false} />
+  <main id="main" class="lost wrap">
+    <div>
+      <h1>Nothing is plugged in here</h1>
+      <p class="lead">There is no page at this address. The link may be old or mistyped.</p>
+      <p class="actions">
+        <a class="button primary" href="/">Go to the front page</a>
+        <a class="button" href={docs()}>Read the docs</a>
+      </p>
+    </div>
+    <svg viewBox="0 0 520 360" role="img" aria-label="A row of empty jacks. A cord hangs from the first one, and its other plug is not connected.">
+      <path class="strip" d="M0 40h502l18 18v84H18L0 124z" />
+      {[60, 160, 260, 360, 460].map((x) => <g><circle class="nut" cx={x} cy="90" r="21" /><circle class="hole" cx={x} cy="90" r="11" /></g>)}
+      <g class="loose">
+        <path class="shade" d="M60 90C60 250 150 372 270 330S352 214 398 262" transform="translate(7 14)" />
+        <path class="skin" d="M60 90C60 250 150 372 270 330S352 214 398 262" />
+        <path class="shine" d="M60 90C60 250 150 372 270 330S352 214 398 262" transform="translate(-2.5 -3)" />
+        <circle class="skirt" cx="60" cy="90" r="18" /><circle class="cap" cx="60" cy="90" r="12" />
+        <g transform="translate(398 262) rotate(38)"><path class="skirt" d="M-6-15h52v30H-6z" /><path class="tip" d="M46-6h26v12H46zM76-6h9l6 6-6 6h-9z" /></g>
+      </g>
+    </svg>
+  </main>
+  <Footer home={false} />
+</Base>

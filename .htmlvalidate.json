@@ -1,0 +1,9 @@
+{
+  "root": true,
+  "extends": ["html-validate:recommended", "html-validate:document", "html-validate:a11y"],
+  "rules": {
+    "long-title": "off",
+    "no-inline-style": "off",
+    "require-sri": "off"
+  }
+}

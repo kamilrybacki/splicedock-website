@@ -7,13 +7,21 @@ profiles:
     tools: ["gh__*", "notes__*"]
     skills: ["release-notes"]
 
-tools:
-  - type: mcp_proxy
-    name: notes
-    service_dns: notes.internal
-    port: 8080
-    transport: streamable_http
+policy_defaults:
+  send:
+    args:
+      rules:
+        - name: big-payment
+          when: { path: amount, gt: 100 }
+          action: approval
+  gh:
+    cli:
+      deny_subcommands: [secret]
+      allow_subcommand_paths: [[repo, view], [repo, delete]]
+      approval_subcommand_paths: [[repo, delete]]
+      audit: true
 
+tools:
   - type: http
     namespace: pay
     name: send
@@ -33,19 +41,11 @@ tools:
     env:
       - { name: GH_TOKEN, mint: github-app }
 
-policy_defaults:
-  send:
-    args:
-      rules:
-        - name: big-payment
-          when: { path: amount, gt: 100 }
-          action: approval
-  gh:
-    cli:
-      deny_subcommands: [secret]
-      allow_subcommand_paths: [[repo, view], [repo, delete]]
-      approval_subcommand_paths: [[repo, delete]]
-      audit: true
+  - type: mcp_proxy
+    name: notes
+    service_dns: notes.internal
+    port: 8080
+    transport: streamable_http
 
 credential_providers:
   github-app:

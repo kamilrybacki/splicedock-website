@@ -2,17 +2,17 @@
 import yaml from '../data/splicedock.yaml?raw';
 import Block from './ConfigBlock.astro';
 import Copy from './Copy.astro';
-import { VERSION, docs } from '../data/site';
+import { VERSION } from '../data/site';
 
 // Notes sit beside the lines they explain. Each entry names the first line of its block, so the page
 // always shows the file that was validated, in order. The blocks after FOLD_AFTER start folded.
-const FOLD_AFTER = 5;
-const notes: { from: string; text?: string; link?: [string, string] }[] = [
+const FOLD_AFTER = 3;
+const notes: { from: string; text?: string; link?: [string, string, string?] }[] = [
   { from: 'profiles:', text: 'A token belongs to a profile. A tool that is not on the list does not exist for that agent: Codex cannot pay, and cannot see that paying is possible.', link: ['profiles', 'Profiles'] },
-  { from: 'tools:', text: 'An MCP server you already run. All its tools appear under one prefix.', link: ['tools', 'Connecting tools'] },
-  { from: '  - type: http', text: 'One HTTP endpoint becomes one tool. The key comes from Vault as the call leaves, and no agent ever holds it.', link: ['credentials', 'Credentials'] },
-  { from: '  - type: cli_passthrough', text: 'A command line becomes a tool. Arguments go to the program as a list, without a shell, and the token is minted for the call.' },
   { from: 'policy_defaults:', text: 'Rules read the arguments. A payment above 100 waits for a person, and so does deleting a repo. gh secret is refused, whatever follows it.', link: ['access-policy', 'Access policy'] },
+  { from: 'tools:', text: 'One HTTP endpoint becomes one tool. The key comes from Vault as the call leaves, and no agent ever holds it.', link: ['credentials', 'Credentials'] },
+  { from: '  - type: cli_passthrough', text: 'A command line becomes a tool. Arguments go to the program as a list, without a shell, and the token is minted for the call.', link: ['tools', 'Command-line tools', 'cli'] },
+  { from: '  - type: mcp_proxy', text: 'An MCP server you already run. All its tools appear under one prefix.', link: ['tools', 'MCP servers', 'mcp'] },
   { from: 'credential_providers:', text: 'The program that mints the short-lived GitHub token.' },
   { from: 'server:', text: 'Programs the gateway may start, and the address people use to approve with a security key.', link: ['self-hosting', 'Self-hosting'] },
   { from: 'mcp_guard:', text: 'Off unless you turn it on.', link: ['guard', 'Guard'] },
@@ -44,7 +44,7 @@ const foldedLines = folded.flatMap(({ code }) => code.split('\n')).filter((line)
       <div class="blocks" id="config-code">
         {shown.map((block) => <Block {...block} />)}
         <details>
-          <summary>The other {foldedLines} lines: server, token helper, Guard and skills</summary>
+          <summary>The other {foldedLines} lines: gh, an MCP server, Guard and skills</summary>
           {folded.map((block) => <Block {...block} />)}
         </details>
       </div>

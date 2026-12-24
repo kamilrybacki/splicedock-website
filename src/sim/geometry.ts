@@ -85,8 +85,11 @@ export function size(layout: Layout, part: 'cord' | 'merge', side: Side, width =
   return { width, height: part === 'merge' ? edge : TALL.plate + TALL.gap + edge };
 }
 
+/** The line that lights up and the pulse at its front, once per direction. */
 const waves = (part: string, id: string, d: string) =>
-  (['out', 'back'] as const).map((w) => `<path class="wave ${w}" data-part="${part}" data-wave="${w}" data-for="${id}" pathLength="1" d="${d}"/>`).join('');
+  (['out', 'back'] as const)
+    .flatMap((w) => ['wave', 'pulse'].map((kind) => `<path class="${kind} ${w}" data-part="${part}" data-wave="${w}" data-for="${id}" pathLength="1" d="${d}"/>`))
+    .join('');
 
 // Neutral rubber, slightly different per cord so they stay apart where they cross.
 const TONES = ['#78766c', '#626058', '#84827a', '#575650', '#6d6b63'];

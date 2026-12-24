@@ -1,15 +1,18 @@
 ---
 import Mark from './Mark.astro';
 import { NPM, RELEASE_NOTES, REPO, VERSION, docs } from '../data/site';
+interface Props { home?: boolean }
+const { home = true } = Astro.props;
 ---
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-brand">
-      <Mark size={44} />
+      <Mark size={44} plain />
       <p>Splicedock is an open-source, self-hosted MCP gateway. MIT licence. Made by <a href="https://github.com/kamilrybacki">Kamil Rybacki</a>.</p>
     </div>
     <nav aria-label="Footer">
       <a href={docs()}>Documentation</a>
+      <a href={home ? '#questions' : '/#questions'}>Questions</a>
       <a href={REPO}>Source code</a>
       <a href={RELEASE_NOTES}>Release {VERSION}</a>
       <a href={NPM}>npm package</a>

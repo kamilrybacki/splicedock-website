@@ -74,7 +74,7 @@ function argumentPolicy(args: Readonly<Record<string, unknown>>): Verdict {
   if (amount > PAYMENT_RULE.gt) {
     return {
       action: 'approval',
-      note: `Rule big-payment: ${amount} is over ${PAYMENT_RULE.gt}`,
+      note: `${amount} is over the limit of ${PAYMENT_RULE.gt}`,
       auditRule: `args_policy.${PAYMENT_RULE.name}`,
       level: 'weak',
       canonical: [JSON.stringify(args)],

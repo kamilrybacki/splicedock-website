@@ -1,0 +1,33 @@
+---
+// Every agent and call at once. The outcomes are worked out by the same function that drives the panel,
+// at build time, so this is also what the patchbay says without JavaScript.
+import { AGENTS, CALLS } from '../sim/model';
+import { route, type Trace } from '../sim/gateway';
+
+function word(trace: Trace): string {
+  if (trace.outcome === 'done') return 'Runs';
+  if (trace.outcome === 'held') return trace.level === 'strong' ? 'Needs a key' : 'Waits';
+  return trace.stages.at(-1)!.stage === 'profile' ? 'Not on its list' : 'Refused';
+}
+---
+<details class="crosspoints">
+  <summary>Every agent and call in one table</summary>
+  <section class="scroll" tabindex="0" aria-label="Outcome of each call for each agent">
+    <table>
+      <thead>
+        <tr><th scope="col">Call</th>{AGENTS.map((a) => <th scope="col">{a.label}</th>)}</tr>
+      </thead>
+      <tbody>
+        {CALLS.map((c) => (
+          <tr>
+            <th scope="row">{c.label} <span>{c.why}</span></th>
+            {AGENTS.map((a) => {
+              const trace = route(a, c);
+              return <td><a href={`#call=${c.id}&agent=${a.id}`}><i class="lamp" data-lit={trace.outcome} />{word(trace)}</a></td>;
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+</details>

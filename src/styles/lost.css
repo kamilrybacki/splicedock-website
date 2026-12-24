@@ -1,0 +1,16 @@
+.lost { display: grid; gap: 3rem clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(2rem, 7vw, 6rem); }
+.lost h1 { font-size: clamp(2.5rem, 1.6rem + 4vw, 4.5rem); max-width: 11ch; }
+.lost .lead { margin-top: 1.25rem; }
+.lost .actions { margin-top: 2rem; }
+.lost svg { width: 100%; max-width: 36rem; overflow: visible; }
+.lost .strip { fill: var(--ivory); }
+.lost .nut { fill: #a9a48a; stroke: #3b3a30; stroke-width: 2; }
+.lost .hole { fill: #0b0b0a; }
+.lost .loose path { fill: none; stroke-linecap: round; }
+.lost .shade { stroke: #000; stroke-width: 15; opacity: 0.3; }
+.lost .skin { stroke: #84827a; stroke-width: 14; }
+.lost .shine { stroke: #fff; stroke-width: 2.5; opacity: 0.25; }
+.lost .loose .skirt { fill: #2c2c29; stroke: #050505; stroke-width: 1.5; }
+.lost .cap { fill: #55544d; }
+.lost .loose .tip { fill: #cfcdc2; }
+@media (min-width: 60rem) { .lost { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }

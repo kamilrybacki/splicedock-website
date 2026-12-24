@@ -4,7 +4,9 @@ const agents = ['Claude Code', 'Codex', 'Cursor', 'Pi'];
 const tools = ['GitHub', 'Payments', 'Billing', 'Notes', 'Catalog', 'Cluster'];
 const W = 600;
 const H = 372;
-const PLATE = 146;
+/** Plates are as wide as their longest name needs at the largest text size, plus room for the plugs. */
+const LEFT_PLATE = 176;
+const RIGHT_PLATE = 146;
 const agentY = (i: number) => 46 + i * ((H - 92) / (agents.length - 1));
 const toolY = (i: number) => 26 + i * ((H - 52) / (tools.length - 1));
 const TONES = ['#8b897e', '#65635a', '#a09e92', '#57564f', '#7a786d', '#949287'];
@@ -18,19 +20,20 @@ function hang(x0: number, y0: number, x1: number, y1: number, k: number) {
 }
 
 const before = agents.flatMap((_, a) =>
-  tools.map((_, t) => ({ d: hang(PLATE - 14, agentY(a) + (t - 2.5) * 7, W - PLATE + 14, toolY(t) + (a - 1.5) * 9.5, a * 5 + t * 3), tone: TONES[(a * 7 + t * 3) % 6]!, order: (a * 11 + t * 7) % 24 })),
+  tools.map((_, t) => ({ d: hang(LEFT_PLATE - 14, agentY(a) + (t - 2.5) * 7, W - RIGHT_PLATE + 14, toolY(t) + (a - 1.5) * 9.5, a * 5 + t * 3), tone: TONES[(a * 7 + t * 3) % 6]!, order: (a * 11 + t * 7) % 24 })),
 ).sort((x, y) => x.order - y.order);
 
 /** Both ends of a cord. */
 const plugs = (d: string) => [d.slice(1, d.indexOf('C')).split(' '), d.split(' ').slice(-2)];
 
-const LEFT = 246;
-const RIGHT = 354;
+const MID = (LEFT_PLATE + W - RIGHT_PLATE) / 2;
+const LEFT = MID - 54;
+const RIGHT = MID + 54;
 const inY = (i: number) => H / 2 - 57 + i * 38;
 const outY = (i: number) => H / 2 - 75 + i * 30;
 const after = [
-  ...agents.map((_, i) => ({ d: hang(PLATE - 14, agentY(i), LEFT + 14, inY(i), i), tone: TONES[i]! })),
-  ...tools.map((_, i) => ({ d: hang(RIGHT - 14, outY(i), W - PLATE + 14, toolY(i), i + 2), tone: TONES[i]! })),
+  ...agents.map((_, i) => ({ d: hang(LEFT_PLATE - 14, agentY(i), LEFT + 14, inY(i), i), tone: TONES[i]! })),
+  ...tools.map((_, i) => ({ d: hang(RIGHT - 14, outY(i), W - RIGHT_PLATE + 14, toolY(i), i + 2), tone: TONES[i]! })),
 ];
 ---
 <section class="wiring wrap" aria-labelledby="wiring-title">
@@ -44,12 +47,12 @@ const after = [
   ].map(({ id, cords, text }) => (
     <figure class={id}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`wiring-${id}`}>
-        {agents.map((name, i) => <g><rect class="plate-box" x="0" y={agentY(i) - 24} width={PLATE} height="48" /><text x="13" y={agentY(i)} dominant-baseline="central">{name}</text></g>)}
-        {tools.map((name, i) => <g><rect class="plate-box" x={W - PLATE} y={toolY(i) - 24} width={PLATE} height="48" /><text x={W - 13} y={toolY(i)} text-anchor="end" dominant-baseline="central">{name}</text></g>)}
+        {agents.map((name, i) => <g><rect class="plate-box" x="0" y={agentY(i) - 24} width={LEFT_PLATE} height="48" /><text x="13" y={agentY(i)} dominant-baseline="central">{name}</text></g>)}
+        {tools.map((name, i) => <g><rect class="plate-box" x={W - RIGHT_PLATE} y={toolY(i) - 24} width={RIGHT_PLATE} height="48" /><text x={W - 13} y={toolY(i)} text-anchor="end" dominant-baseline="central">{name}</text></g>)}
         {id === 'after' && (
           <g>
             <path class="gate" d={`M${LEFT} ${H / 2 - 104}H${RIGHT - 14}L${RIGHT} ${H / 2 - 90}V${H / 2 + 104}H${LEFT + 14}L${LEFT} ${H / 2 + 90}Z`} />
-            <g transform={`translate(${W / 2 - 24} ${H / 2 - 24})`} fill="none" stroke="#11110f" stroke-width="2.4" stroke-linejoin="bevel">
+            <g transform={`translate(${MID - 24} ${H / 2 - 24})`} fill="none" stroke="#11110f" stroke-width="2.4" stroke-linejoin="bevel">
               <path d="M8 14h2l4 4M8 24h5m-5 10h2l4-4M14 18v12M14 18h2l8 12h2l8-12h2M14 30h2l8-12h2l8 12h2" />
               <path fill="#11110f" stroke="none" d="M4 12h4v4H4zm0 10h4v4H4zm0 10h4v4H4zM34 14h6l4 4v12l-4 4h-6z" />
             </g>

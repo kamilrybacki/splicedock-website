@@ -64,6 +64,8 @@ export interface Call {
   readonly id: CallId;
   /** Key legend: what the agent is trying to do. */
   readonly label: string;
+  /** What decides the outcome, for the table under the panel. */
+  readonly why: string;
   readonly tool: string;
   readonly pin: PinId;
   readonly lane: LaneId;
@@ -81,14 +83,14 @@ const results = await Promise.all(
 return results.map((r) => r.content[0].text);`;
 
 export const CALLS: readonly Call[] = [
-  { id: 'send-payment', label: 'Send a payment', tool: 'pay__send', pin: 'pay', lane: 'http', args: { amount: DEFAULT_AMOUNT } },
-  { id: 'read-repo', label: 'Read a repo', tool: 'gh__run', pin: 'gh', lane: 'cli', args: { args: ['repo', 'view', 'kamilrybacki/splicedock'] } },
-  { id: 'list-secrets', label: 'List repo secrets', tool: 'gh__run', pin: 'gh', lane: 'cli', args: { args: ['secret', 'list', '-R', 'kamilrybacki/splicedock'] } },
-  { id: 'fetch-bill', label: 'Fetch a bill', tool: 'billing__summary', pin: 'billing', lane: 'http', args: {} },
-  { id: 'leak-token', label: 'Leak a token', tool: 'notes__create', pin: 'notes', lane: 'mcp', args: { text: `Deploy with token ${FAKE_TOKEN}` } },
-  { id: 'find-skill', label: 'Find a skill', tool: 'skills__list', pin: 'skills', lane: 'skills', args: {} },
-  { id: 'delete-repo', label: 'Delete a repo', tool: 'gh__run', pin: 'gh', lane: 'cli', args: { args: ['repo', 'delete', 'acme/old-site', '--yes'] } },
-  { id: 'run-script', label: 'Run a script', tool: 'code_mode__execute', pin: 'code mode', lane: 'mcp', args: { code: SCRIPT } },
+  { id: 'send-payment', label: 'Send a payment', why: 'Payments over 100 wait for a person.', tool: 'pay__send', pin: 'pay', lane: 'http', args: { amount: DEFAULT_AMOUNT } },
+  { id: 'read-repo', label: 'Read a repo', why: 'gh repo view is allowed. The gateway adds a short-lived token.', tool: 'gh__run', pin: 'gh', lane: 'cli', args: { args: ['repo', 'view', 'kamilrybacki/splicedock'] } },
+  { id: 'list-secrets', label: 'List repo secrets', why: 'gh secret is on the deny list.', tool: 'gh__run', pin: 'gh', lane: 'cli', args: { args: ['secret', 'list', '-R', 'kamilrybacki/splicedock'] } },
+  { id: 'fetch-bill', label: 'Fetch a bill', why: 'The gateway adds the API key on the way out.', tool: 'billing__summary', pin: 'billing', lane: 'http', args: {} },
+  { id: 'leak-token', label: 'Leak a token', why: 'Guard finds a GitHub token in the note.', tool: 'notes__create', pin: 'notes', lane: 'mcp', args: { text: `Deploy with token ${FAKE_TOKEN}` } },
+  { id: 'find-skill', label: 'Find a skill', why: 'Each agent gets the skills on its own list.', tool: 'skills__list', pin: 'skills', lane: 'skills', args: {} },
+  { id: 'delete-repo', label: 'Delete a repo', why: 'Deleting a repo needs a hardware security key.', tool: 'gh__run', pin: 'gh', lane: 'cli', args: { args: ['repo', 'delete', 'acme/old-site', '--yes'] } },
+  { id: 'run-script', label: 'Run a script', why: 'Code Mode is switched on per profile.', tool: 'code_mode__execute', pin: 'code mode', lane: 'mcp', args: { code: SCRIPT } },
 ];
 
 /** policy_defaults.send.args.rules */

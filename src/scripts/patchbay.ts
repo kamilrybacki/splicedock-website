@@ -17,7 +17,7 @@ function mount(rig: HTMLElement): void {
   const status = one('[data-status]');
   const transcriptList = one('[data-transcript]');
   const receivedBox = one('[data-received]');
-  const auditBody = one('[data-audit]');
+  const auditBody = one<HTMLTableSectionElement>('[data-audit]');
   const amountRow = one('[data-amount]');
   const amountInput = one<HTMLInputElement>('[data-amount] input');
   const amountValue = one('[data-amount-value]');
@@ -111,11 +111,19 @@ function mount(rig: HTMLElement): void {
   };
   const print = (entries: readonly AuditEntry[]) => {
     const time = new Date().toTimeString().slice(0, 8);
+    if (entries.length === 0) {
+      const row = auditBody.insertRow(0);
+      row.className = 'none fresh';
+      row.insertCell().textContent = 'This call leaves no entry.';
+      row.cells[0]!.colSpan = 5;
+    }
     for (const entry of entries) {
       const row = document.createElement('tr');
       row.className = 'fresh';
       for (const text of [time, entry.tool, entry.decision, entry.rule ?? '', String(entry.argv_len)]) row.insertCell().textContent = text;
       row.cells[2]!.dataset.decision = entry.decision;
+      // Rule names are long: let them break after a dot or an underscore.
+      row.cells[3]!.replaceChildren(...(entry.rule ?? '').split(/(?<=[._])/).flatMap((part) => [part, document.createElement('wbr')]));
       auditBody.prepend(row);
     }
     while (auditBody.children.length > MAX_ROWS) auditBody.lastElementChild!.remove();
@@ -169,7 +177,7 @@ function mount(rig: HTMLElement): void {
     stop = () => cancelAnimationFrame(frame);
   };
 
-  const follow = (trace: Trace, before: Trace | undefined) => (cue: Cue) => {
+  const cues = (trace: Trace, before: Trace | undefined) => (cue: Cue) => {
     if (cue.type === 'enter') {
       modules.get(cue.stage)!.dataset.state = 'think';
     } else if (cue.type === 'leave') {
@@ -204,6 +212,7 @@ function mount(rig: HTMLElement): void {
     rig.dataset.outcome = 'sending';
     canDecide(false);
     receivedBox.textContent = '';
+    auditBody.querySelector('.none')?.remove();
     say(text);
   };
 
@@ -214,7 +223,7 @@ function mount(rig: HTMLElement): void {
     rig.dataset.lane = call().lane;
     begin(`${agent().label === 'Your own agent' ? 'Your agent' : agent().label} calls ${call().tool}`);
     showLines(transcript(agent(), call(), args(), trace).slice(0, 1));
-    play(schedule(trace), follow(trace, undefined), () => {
+    play(schedule(trace), cues(trace, undefined), () => {
       if (trace.outcome === 'held') held = trace;
     });
   };
@@ -235,12 +244,12 @@ function mount(rig: HTMLElement): void {
       module.querySelector('[data-note]')!.textContent = trace.stages.at(-1)!.note;
       rig.dataset.outcome = 'rejected';
       clearWaves('back');
-      play(back, follow(trace, before), () => {});
+      play(back, cues(trace, before), () => {});
       return;
     }
     begin('Approved. The agent sends the same call again.');
     showLines(transcript(agent(), call(), args(), trace, before).slice(0, -1));
-    play(schedule(trace, { repeat: true }), follow(trace, before), () => {});
+    play(schedule(trace, { repeat: true }), cues(trace, before), () => {});
   };
 
   // ---- controls ----
@@ -288,11 +297,21 @@ function mount(rig: HTMLElement): void {
   });
 
   // ---- start ----
-  const asked = new URLSearchParams(location.hash.slice(1));
-  const linked = CALLS.some((c) => c.id === asked.get('call'));
-  select(linked ? (asked.get('call') as CallId) : callId, AGENTS.some((a) => a.id === asked.get('agent')) ? (asked.get('agent') as AgentId) : agentId);
-  one<HTMLInputElement>(`input[name='call'][value='${callId}']`).checked = true;
-  one<HTMLInputElement>(`input[name='agent'][value='${agentId}']`).checked = true;
+  /** Follows a link such as #call=read-repo&agent=codex. */
+  const fromLink = (): boolean => {
+    const asked = new URLSearchParams(location.hash.slice(1));
+    const linked = CALLS.some((c) => c.id === asked.get('call'));
+    select(linked ? (asked.get('call') as CallId) : callId, AGENTS.some((a) => a.id === asked.get('agent')) ? (asked.get('agent') as AgentId) : agentId);
+    one<HTMLInputElement>(`input[name='call'][value='${callId}']`).checked = true;
+    one<HTMLInputElement>(`input[name='agent'][value='${agentId}']`).checked = true;
+    return linked;
+  };
+  const linked = fromLink();
+  addEventListener('hashchange', () => {
+    if (!fromLink()) return;
+    rig.scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth' });
+    send();
+  });
   clearStages();
   auditBody.replaceChildren();
   rig.dataset.outcome = 'sending';

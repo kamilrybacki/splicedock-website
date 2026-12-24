@@ -22,6 +22,10 @@ export const QUESTIONS: readonly Question[] = [
     a: `<p>Any MCP client that supports Streamable HTTP and an Authorization header. The recordings on this page use Claude Code and Codex. Cursor accepts the same two settings in its <code>mcp.json</code>. Pi and your own agents can connect with any MCP client library. ${a(docs('connect', 'client'), 'How to connect a client')}.</p>`,
   },
   {
+    q: 'How do I limit which tools an agent can use?',
+    a: `<p>Give each agent its own profile and token. A profile lists the tools the agent may use, and everything else is missing from its tool list. Policies then look at each call: allow <code>gh repo view</code>, refuse <code>gh secret</code>, and ask a person before <code>gh repo delete</code>. Rules can also compare argument values, such as an amount or a path. ${a(docs('access-policy'), 'Access policy')}.</p>`,
+  },
+  {
     q: 'How do I keep API keys out of mcp.json?',
     a: `<p>The agent only holds a token for the gateway. Keys for the tools stay behind it: Splicedock reads them from the environment or from Vault, or mints a short-lived one for each call, and adds them when the call leaves. If a command prints a secret that was injected, it is removed from the output. ${a(docs('credentials'), 'Credentials')}.</p>`,
   },

@@ -1,0 +1,14 @@
+{
+  "name": "Splicedock",
+  "short_name": "Splicedock",
+  "description": "Self-hosted MCP gateway",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#151514",
+  "theme_color": "#151514",
+  "icons": [
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "/icon-maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}

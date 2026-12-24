@@ -4,7 +4,7 @@ main > .patchbay { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); }
 
 /* ---- header ---- */
 .site-header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.1rem; }
-.logo { display: flex; align-items: center; gap: 0.7rem; font-size: 1.1875rem; font-weight: 500; letter-spacing: -0.02em; text-decoration: none; }
+.logo { display: flex; align-items: center; gap: 0.55rem; font-size: 1.1875rem; font-weight: 500; letter-spacing: -0.02em; text-decoration: none; }
 .site-header nav { display: flex; gap: clamp(1rem, 2.4vw, 2.1rem); font-size: 1rem; }
 .site-header nav a { padding-block: 0.6rem; text-decoration: none; color: var(--chalk-2); }
 .site-header nav a:hover { color: var(--chalk); text-decoration: underline; }
@@ -17,7 +17,11 @@ main > .patchbay { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); }
 .hero-side p { max-width: 38rem; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); line-height: 1.5; color: var(--chalk-2); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .actions .plain { padding: 0.6rem 0.5rem; }
-@media (min-width: 60rem) {
+@media (min-width: 60rem) and (max-width: 71.99rem) {
+  .hero h1 { font-size: 5.8vw; }
+  .hero h1 span:last-child { display: block; }
+}
+@media (min-width: 72rem) {
   .hero { grid-template-columns: auto minmax(0, 1fr); align-items: end; }
   .hero h1 span { display: block; }
   .hero-side { padding-bottom: 0.5rem; }
@@ -29,7 +33,11 @@ main > .patchbay { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); }
 .wiring-head { display: grid; gap: 1rem 4rem; align-items: end; }
 .wiring-head p { max-width: 36rem; color: var(--chalk-2); }
 .wiring svg { width: 100%; }
-.wiring text { fill: var(--chalk); font-size: 25px; }
+.wiring figure { container-type: inline-size; min-width: 0; }
+/* The drawing scales with its column, the text should not: sizes are in drawing units. */
+.wiring text { fill: var(--chalk); font-size: 15.5px; letter-spacing: -0.01em; }
+@container (max-width: 34rem) { .wiring text { font-size: 18px; } }
+@container (max-width: 27rem) { .wiring text { font-size: 22px; } }
 .wiring .plate-box { fill: var(--graphite-3); }
 .wiring .gate { fill: var(--ivory); }
 .wiring .w-shade, .wiring .w-skin, .wiring .w-shine { fill: none; stroke-linecap: round; }
@@ -39,10 +47,9 @@ main > .patchbay { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); }
 .wiring .w-plug { fill: #1b1b19; stroke: #060606; stroke-width: 1.5; }
 .wiring .w-cap { fill: #55544d; }
 .wiring figcaption { margin-top: 1rem; max-width: 34rem; color: var(--chalk-2); }
-@media (min-width: 56rem) {
-  .wiring { grid-template-columns: 1fr 1fr; }
+@media (min-width: 42rem) {
+  .wiring { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .wiring-head { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
-  .wiring text { font-size: 17px; }
 }
 
 /* ---- config on paper ---- */
@@ -52,18 +59,18 @@ main > .patchbay { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); }
 .sheet-head { display: grid; gap: 1rem 2.5rem; margin-bottom: clamp(2rem, 1rem + 2.5vw, 3.25rem); }
 .sheet-head h2 { max-width: 13ch; }
 .sheet-head p { max-width: 36rem; color: #46453e; }
-.block pre { font-size: 0.9375rem; line-height: 1.52; overflow-x: auto; scrollbar-width: thin; }
+.block pre { margin-inline: -0.5rem; font-size: 0.9375rem; line-height: 1.52; overflow-x: auto; scrollbar-width: thin; }
 .block code { font-size: inherit; }
 .block .l { display: block; width: max-content; min-width: 100%; padding-inline: 0.5rem; }
 .block .marked { background: #d9d7cb; }
 .block p { font-size: 1rem; line-height: 1.5; color: #2f2e29; }
 .block + .block, .blocks details { margin-top: 1.4rem; }
-.blocks summary { width: fit-content; padding: 0.5rem 0.5rem; font-weight: 500; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: #8a897f; text-underline-offset: 0.22em; }
+.blocks summary { width: fit-content; padding-block: 0.5rem; font-weight: 500; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: #8a897f; text-underline-offset: 0.22em; }
 .blocks summary:hover { text-decoration-color: currentColor; }
 .blocks details[open] summary { margin-bottom: 1.4rem; }
 @media (max-width: 55.99rem) {
   .block { display: flex; flex-direction: column-reverse; gap: 0.6rem; }
-  .block p { padding-left: 0.5rem; }
+  .sheet-head .copy { justify-self: start; }
 }
 @media (min-width: 56rem) {
   .sheet-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
@@ -120,10 +127,9 @@ main > .patchbay { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); }
 .player li a[data-recording]:hover, .player li a[aria-current] { color: var(--chalk); }
 .player time { font-weight: 400; font-variant-numeric: tabular-nums; color: var(--chalk-3); }
 .player li p { padding-bottom: 1.1rem; font-size: 1rem; line-height: 1.5; color: var(--chalk-2); }
+html.js .player li:not(:has([aria-current])) p { display: none; }
 @media (min-width: 64rem) {
   .player { grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
-  .monitor { position: sticky; top: 1.5rem; }
-  html.js .player li:not(:has([aria-current])) p { display: none; }
 }
 
 /* ---- install ---- */
