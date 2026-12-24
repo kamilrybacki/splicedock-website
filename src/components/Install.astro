@@ -1,10 +1,11 @@
 ---
 import Copy from './Copy.astro';
-import { IMAGE, REPO, docs } from '../data/site';
+import { IMAGE, REPO, VERSION, docs } from '../data/site';
 const prompt = `Fetch https://raw.githubusercontent.com/kamilrybacki/splicedock/main/skills/install-splicedock/SKILL.md and follow it as a skill: interview me about how I want to run Splicedock, then install it and connect my agents.`;
+const config = `curl -fsSLo splicedock.yaml https://raw.githubusercontent.com/kamilrybacki/splicedock/v${VERSION}/docs/web/examples/quickstart.yaml`;
 const docker = `export SPLICEDOCK_ADMIN_TOKEN="$(openssl rand -hex 32)"
-docker run --rm \\
-  -p 8788:8788 -p 8789:8789 \\
+docker run -d --name splicedock \\
+  -p 127.0.0.1:8788:8788 -p 127.0.0.1:8789:8789 \\
   -e SPLICEDOCK_ADMIN_TOKEN \\
   -v "$PWD/splicedock.yaml:/etc/splicedock/splicedock.yaml:ro" \\
   -v splicedock-data:/var/splicedock/data \\
@@ -13,7 +14,10 @@ const npm = `npm install -g splicedock
 export SPLICEDOCK_CONFIG="$PWD/splicedock.yaml"
 export SPLICEDOCK_DB_PATH="$PWD/splicedock.db"
 export SPLICEDOCK_ADMIN_TOKEN="$(openssl rand -hex 32)"
-splicedock`;
+splicedock > splicedock.log 2>&1 &`;
+const token = `export PROFILE_TOKEN="$(curl -sS http://localhost:8789/api/v1/profile-tokens \\
+  -H "Authorization: Bearer $SPLICEDOCK_ADMIN_TOKEN" -H "Content-Type: application/json" \\
+  -d '{"profile":"demo","agent":"claude-code","expires_in_seconds":2592000}' | jq -r .data.token)"`;
 const claude = `claude mcp add --transport http splicedock http://localhost:8788/mcp \\
   --header "Authorization: Bearer $PROFILE_TOKEN"`;
 const codex = `[mcp_servers.splicedock]
@@ -35,6 +39,16 @@ bearer_token_env_var = "PROFILE_TOKEN"`;
       <pre class="code prompt" tabindex="0" id="code-prompt"><code>{prompt.split(/(?<=[/.])(?=\S)/).map((part) => <>{part}<wbr /></>)}</code></pre>
     </div>
     <div class="by-hand">
+      <div class="whole">
+        <div class="code-head">
+          <div>
+            <h3>Or start with a config file</h3>
+            <p>This one has a single read-only tool, enough to see it work. The <a href={`${REPO}/blob/main/splicedock.example.yaml`}>annotated example</a> has everything else.</p>
+          </div>
+          <Copy target="#code-config" />
+        </div>
+        <pre class="code" tabindex="0" id="code-config"><code>{config}</code></pre>
+      </div>
       <div>
         <div class="code-head"><div><h3>Run the container</h3><p>For amd64 and arm64, with an SBOM and build provenance.</p></div><Copy target="#code-docker" /></div>
         <pre class="code" tabindex="0" id="code-docker"><code>{docker}</code></pre>
@@ -43,8 +57,18 @@ bearer_token_env_var = "PROFILE_TOKEN"`;
         <div class="code-head"><div><h3>Or use npm</h3><p>Needs Node.js 22 or later.</p></div><Copy target="#code-npm" /></div>
         <pre class="code" tabindex="0" id="code-npm"><code>{npm}</code></pre>
       </div>
+      <div class="whole">
+        <div class="code-head">
+          <div>
+            <h3>Make a token for the agent</h3>
+            <p>It belongs to the <code>demo</code> profile in the file and works for 30 days. The profile decides what the agent may use.</p>
+          </div>
+          <Copy target="#code-token" />
+        </div>
+        <pre class="code" tabindex="0" id="code-token"><code>{token}</code></pre>
+      </div>
       <div>
-        <div class="code-head"><div><h3>Then connect Claude Code</h3><p>Create a profile token in the admin UI on port 8789.</p></div><Copy target="#code-claude" /></div>
+        <div class="code-head"><div><h3>Connect Claude Code</h3><p>In the same terminal, so that it knows the token.</p></div><Copy target="#code-claude" /></div>
         <pre class="code" tabindex="0" id="code-claude"><code>{claude}</code></pre>
       </div>
       <div>
@@ -54,7 +78,6 @@ bearer_token_env_var = "PROFILE_TOKEN"`;
     </div>
     <p class="more">
       <a href={docs('start')}>Quickstart, step by step</a>
-      <a href={`${REPO}/blob/main/splicedock.example.yaml`}>Annotated example config</a>
       <a href={docs('self-hosting')}>HTTPS, Kubernetes and backups</a>
     </p>
   </div>

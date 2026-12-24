@@ -156,6 +156,7 @@ html.js .player li:not(:has([aria-current])) p { display: none; }
 @media (min-width: 60rem) {
   .by-agent { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; }
   .by-hand { grid-template-columns: 1fr 1fr; }
+  .by-hand > .whole { grid-column: 1 / -1; }
 }
 
 /* ---- questions ---- */

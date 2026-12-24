@@ -14,6 +14,7 @@ What the website may say about Splicedock, and where the proof is. Checked again
 | npm package `splicedock`, image `ghcr.io/kamilrybacki/splicedock` for amd64 and arm64 with SBOM and provenance | `.github/workflows/ci.yml:129` |
 | Node.js 22 or later. SQLite for one instance, PostgreSQL for several | `package.json:28`, `docs/web/self-hosting-page.mjs:176` |
 | Any MCP client with Streamable HTTP and an Authorization header | `docs/web/pages.mjs:160` |
+| Profile tokens are made with the admin API, for at most 30 days. The admin UI cannot make them | `src/services/admin/adapters/fastify/routes/profiles/tokens.ts:18`, checked in the running UI |
 
 ## What happens to a call
 

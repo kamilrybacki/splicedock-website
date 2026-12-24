@@ -23,8 +23,11 @@
   no claim that is not in `PRODUCT-FACTS.md`.
 - **A new call on the panel**: add it to `CALLS` in `src/sim/model.ts` and to `lab/record.mjs`, record it, then
   teach `gateway.ts` and `wording.ts`. The table under the panel fills itself.
-- **A link to the documentation**: use `docs('page', 'anchor')`. The weekly **Links to other sites** workflow
-  checks that both exist.
+- **A link to the documentation**: use `docs('page', 'anchor')`. The weekly **Links and install commands**
+  workflow checks that both exist.
+- **An install command**: change it in `src/components/Install.astro`, build, and run
+  `node scripts/try-install.mjs npm`, or `container`. It runs the commands as the page shows them and calls the
+  demo tool. The same workflow does this once a week and after every change to them.
 
 ## Screenshots and recordings
 

@@ -1,0 +1,52 @@
+name: Links and install commands
+
+# What the page says about other places can break without a change here, so this runs once a week.
+on:
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/outside.yml
+      - scripts/check-links.mjs
+      - scripts/try-install.mjs
+      - src/components/Install.astro
+      - src/data/site.ts
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Links to other sites
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/check-links.mjs --external
+
+  install:
+    name: Install with ${{ matrix.way }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        way: [npm, container]
+    steps:
+      - *checkout
+      - *node
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/try-install.mjs ${{ matrix.way }}
