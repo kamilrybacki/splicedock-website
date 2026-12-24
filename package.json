@@ -16,7 +16,9 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "validate": "html-validate \"dist/*.html\" && node scripts/validate-seo.mjs && node scripts/check-links.mjs",
-    "images": "node scripts/brand-images.mjs"
+    "images": "node scripts/brand-images.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "check:live": "node scripts/check-live.mjs"
   },
   "repository": {
     "type": "git",
@@ -33,5 +35,8 @@
     "html-validate": "11.30.0",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
+  },
+  "overrides": {
+    "playwright-core": "$@playwright/test"
   }
 }
