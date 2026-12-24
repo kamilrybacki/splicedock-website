@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 const WIDTHS = [375, 390, 430, 768, 1024, 1280, 1440, 1920];
 
 for (const width of WIDTHS) {
-  test(`nothing is wider than the screen at ${width}px`, async ({ page }) => {
+  test(`nothing is wider than the screen at ${width}px`, { tag: '@browsers' }, async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
@@ -42,6 +42,16 @@ for (const [name, viewport] of Object.entries({ desktop: { width: 1440, height: 
     });
   }
 }
+
+test('pictures of the page for the report', { tag: ['@browsers', '@phone'] }, async ({ page }, { project }) => {
+  await page.goto('/');
+  await page.locator('.bay').scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-status]')).toHaveText(/^Held/);
+  await page.locator('[data-rig]').screenshot({ path: `screens/${project.name}-panel.png` });
+  for (const image of await page.locator('img').all()) await image.scrollIntoViewIfNeeded();
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await page.screenshot({ path: `screens/${project.name}.png`, fullPage: true });
+});
 
 test('commands and the config can be copied', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);

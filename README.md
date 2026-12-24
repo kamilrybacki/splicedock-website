@@ -25,7 +25,7 @@ npm run dev
 | `npm run check` | Type checks |
 | `npm test` | Compares the simulation with answers recorded from a real gateway |
 | `npm run validate` | HTML, metadata, structured data and links in `dist/` |
-| `npm run test:e2e` | Browser tests: scenarios, eight widths, axe, keyboard, no JavaScript |
+| `npm run test:e2e` | Browser tests in Chromium: scenarios, eight widths, axe, keyboard, no JavaScript. CI adds Firefox and WebKit |
 | `npm run lighthouse` | Lighthouse on `dist/`, fails below 95 |
 | `npm run images` | Redraws the icons and the social image from the built page |
 | `npm run check:live` | Looks at the published site from the outside |

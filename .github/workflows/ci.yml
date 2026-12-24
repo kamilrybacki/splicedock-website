@@ -39,9 +39,13 @@ jobs:
           path: dist
 
   browser:
-    name: Browser tests, accessibility, Lighthouse
+    name: Browser tests in ${{ matrix.browser }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -51,16 +55,18 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm run build
-      - run: npm run test:e2e
+      - run: npx playwright test --project='${{ matrix.browser }}*'
       - run: npm run lighthouse
+        if: matrix.browser == 'chromium'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
-          name: reports
+          name: ${{ matrix.browser }}
           path: |
             playwright-report
+            screens
             lighthouse
           if-no-files-found: ignore
           retention-days: 14

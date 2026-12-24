@@ -10,7 +10,7 @@ const stage = (page: Page, name: string) => page.locator(`.module[data-stage='${
 const outbound = (page: Page) =>
   page.locator(".wide [data-part='cord-out'][data-wave='out'].wave").evaluateAll((all) => Math.max(...all.map((el) => Number(getComputedStyle(el).getPropertyValue('--p') || 0))));
 
-test('an allowed call reaches the tool and comes back', async ({ page }) => {
+test('an allowed call reaches the tool and comes back', { tag: '@browsers' }, async ({ page }) => {
   await open(page, 'read-repo');
   await expect(status(page)).toHaveText('Done. gh ran with a short-lived token the agent never saw.');
   for (const name of ['profile', 'policy', 'credentials']) await expect(stage(page, name)).toHaveAttribute('data-state', 'pass');
@@ -20,7 +20,7 @@ test('an allowed call reaches the tool and comes back', async ({ page }) => {
   await expect(page.locator('[data-audit] tr').first()).toContainText('allow');
 });
 
-test('a refused call stops at the policy and never leaves the gateway', async ({ page }) => {
+test('a refused call stops at the policy and never leaves the gateway', { tag: '@browsers' }, async ({ page }) => {
   await open(page, 'list-secrets');
   await expect(status(page)).toHaveText('Stopped. A deny rule matched, so gh never started.');
   await expect(stage(page, 'policy')).toHaveAttribute('data-state', 'stop');
@@ -37,7 +37,7 @@ test('Guard stops a call that carries a token', async ({ page }) => {
   expect(await outbound(page)).toBe(0);
 });
 
-test('a payment waits, runs once after approval and has to ask again', async ({ page }) => {
+test('a payment waits, runs once after approval and has to ask again', { tag: '@browsers' }, async ({ page }) => {
   await open(page, 'send-payment');
   await expect(status(page)).toHaveText('Held. A payment of 250 needs your approval.');
   await expect(stage(page, 'approval')).toHaveAttribute('data-state', 'hold');
@@ -54,7 +54,7 @@ test('a payment waits, runs once after approval and has to ask again', async ({ 
   await expect(status(page)).toHaveText('Held. A payment of 250 needs your approval.');
 });
 
-test('a rejected payment never runs', async ({ page }) => {
+test('a rejected payment never runs', { tag: '@browsers' }, async ({ page }) => {
   await open(page, 'send-payment');
   await expect(stage(page, 'approval')).toHaveAttribute('data-state', 'hold');
   await stage(page, 'approval').getByRole('button', { name: 'Reject' }).click();
@@ -158,7 +158,7 @@ test('changing the call in flight leaves nothing behind', async ({ page }) => {
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-  test('a waiting call replaces the keys with Reject and Approve', async ({ page }) => {
+  test('a waiting call replaces the keys with Reject and Approve', { tag: '@phone' }, async ({ page }) => {
     await open(page, 'send-payment');
     const bar = page.locator('[data-decide-bar]');
     await expect(bar).toBeVisible();

@@ -10,6 +10,12 @@ export default defineConfig({
   workers: 2,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL: 'http://localhost:4322', trace: 'on-first-retry' },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } }],
+  // Everything runs in Chromium. Firefox and Safari's engine run what could differ there, in CI.
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
+    { name: 'firefox', grep: /@browsers/, use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 } } },
+    { name: 'webkit', grep: /@browsers/, use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 } } },
+    { name: 'webkit-phone', grep: /@phone/, use: devices['iPhone 15'] },
+  ],
   webServer: { command: 'node scripts/serve.mjs 4322', url: 'http://localhost:4322', reuseExistingServer: !process.env.CI },
 });

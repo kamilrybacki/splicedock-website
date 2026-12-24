@@ -14,7 +14,7 @@
     "preview": "node scripts/serve.mjs",
     "check": "astro check",
     "test": "vitest run",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --project=chromium",
     "validate": "html-validate \"dist/*.html\" && node scripts/validate-seo.mjs && node scripts/check-links.mjs",
     "images": "node scripts/brand-images.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",

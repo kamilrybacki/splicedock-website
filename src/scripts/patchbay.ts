@@ -123,7 +123,7 @@ function mount(rig: HTMLElement): void {
       for (const text of [time, entry.tool, entry.decision, entry.rule ?? '', String(entry.argv_len)]) row.insertCell().textContent = text;
       row.cells[2]!.dataset.decision = entry.decision;
       // Rule names are long: let them break after a dot or an underscore.
-      row.cells[3]!.replaceChildren(...(entry.rule ?? '').split(/(?<=[._])/).flatMap((part) => [part, document.createElement('wbr')]));
+      row.cells[3]!.replaceChildren(...((entry.rule ?? '').match(/[^._]+[._]?/g) ?? []).flatMap((part) => [part, document.createElement('wbr')]));
       auditBody.prepend(row);
     }
     while (auditBody.children.length > MAX_ROWS) auditBody.lastElementChild!.remove();
