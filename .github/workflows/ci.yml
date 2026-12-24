@@ -55,7 +55,8 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      # The download can hang on GitHub's machines for as long as the job may run, so it gets a second try.
+      - run: timeout 4m npx playwright install --with-deps ${{ matrix.browser }} || npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm run build
       - run: npx playwright test --project='${{ matrix.browser }}*'
       - run: npm run lighthouse
