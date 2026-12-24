@@ -6,6 +6,18 @@ is a separate Pages site in the `splicedock` repository. Nothing here touches it
 Nothing is published until someone starts the **Deploy** workflow. It runs every CI check first and then
 publishes the exact files that were checked.
 
+## The DNS records today
+
+Read from public DNS on 24 December 2026. The name servers are Porkbun's.
+
+| Host | What it answers | What to do with it |
+| --- | --- | --- |
+| (blank) | the addresses of `pixie.porkbun.com`, Porkbun's parking page | Delete it in step 4 |
+| `docs` | `CNAME` to `kamilrybacki.github.io` | **Keep.** The documentation needs it |
+| `_github-pages-challenge-kamilrybacki` | `TXT` with a code from GitHub | **Keep.** It proves that the domain is yours |
+
+There is no `www`, `*`, `AAAA`, `CAA` or `MX` record.
+
 ## Do these steps in this order
 
 The order matters. A domain that points to GitHub before it is verified and claimed can be taken by someone
@@ -19,17 +31,15 @@ On the GitHub Free plan, Pages works only for public repositories. Either make t
 
 ### 2. Verify the domain
 
-This stops anyone else from using `splicedock.dev` or its subdomains on GitHub Pages.
+This stops anyone else from using `splicedock.dev` or its subdomains on GitHub Pages. The record for it is
+already in the DNS, so most likely there is nothing to do.
 
-1. Open your profile's **Settings > Pages > Add a domain** (not the repository's settings) and enter
-   `splicedock.dev`. If the domain is already on the list because of the documentation, skip to step 3.
-2. GitHub shows a TXT record. Add it at Porkbun: Domain Management > `splicedock.dev` > DNS.
+Open your profile's **Settings > Pages** (not the repository's settings). If `splicedock.dev` is listed as
+verified, go to step 3. If it is not:
 
-   | Type | Host | Answer |
-   | --- | --- | --- |
-   | TXT | `_github-pages-challenge-kamilrybacki` | the code GitHub shows |
-
-3. Wait a few minutes, then press **Verify**. Keep the record.
+1. **Add a domain**, enter `splicedock.dev`, and compare the code GitHub shows with the `TXT` record at Porkbun
+   (Domain Management > `splicedock.dev` > DNS). Change the record if they differ.
+2. Wait a few minutes, then press **Verify**.
 
 ### 3. Set up Pages and publish
 
@@ -43,11 +53,8 @@ This stops anyone else from using `splicedock.dev` or its subdomains on GitHub P
 
 At Porkbun: Domain Management > `splicedock.dev` > DNS.
 
-First look at what is there and write down the `docs` record. **Do not edit or delete it.**
-
-Delete only the parking records Porkbun creates for new domains: an `ALIAS` or `CNAME` for the root
-(blank host), for `www`, or for `*`, whose answer is `pixie.porkbun.com`. Delete the `*` record only when
-you see a separate record for `docs`.
+Delete one record: the one with a blank host whose answer is `pixie.porkbun.com`, an `ALIAS`. **Do not edit or
+delete `docs` or `_github-pages-challenge-kamilrybacki`.**
 
 Then add these. The root of the domain is a blank host. Leave TTL at 600.
 
@@ -65,7 +72,7 @@ Then add these. The root of the domain is a blank host. Leave TTL at 600.
 
 - The `www` answer has no `https://` and no repository name.
 - Do not use Porkbun's **Quick DNS Config > GitHub** button. It can replace records you want to keep.
-- If there are CAA records, one of them must allow `letsencrypt.org`. No CAA records is fine too.
+- Do not add a `CAA` record. If you ever do, it must allow `letsencrypt.org`.
 
 ### 5. Turn on HTTPS
 
