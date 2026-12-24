@@ -18,8 +18,8 @@ import { VERSION, docs } from '../data/site';
         <dd>Set <code>require_strong</code> for a tool and a tap is not enough. It takes a hardware security key that you registered, from a maker you accept. Passkeys that sync between devices are refused.</dd>
       </div>
       <div>
-        <dt>The outcome is logged</dt>
-        <dd>The audit log keeps the time, tool, rule and decision of about the latest 2,000 entries. Commands that were allowed are in it if you set <code>audit: true</code>.</dd>
+        <dt>Your decision is kept</dt>
+        <dd>The approvals history keeps every held call with your answer. The audit log is separate: time, tool, rule and decision of about the latest 2,000 entries, with allowed commands in it if you set <code>audit: true</code>.</dd>
       </div>
     </dl>
     <p><a href={docs('policies', 'approval')}>How approvals work</a></p>

@@ -62,8 +62,8 @@ export const RECORDINGS: readonly Recording[] = [
   },
   {
     id: 'agent-install',
-    title: 'Codex installs Splicedock on an empty machine',
-    text: 'One prompt. Codex asks how you want to run it, installs the package, checks it with a real call and connects itself.',
+    title: 'Codex installs Splicedock from one prompt',
+    text: 'The machine has Codex, Node.js, npm and Git. Codex asks how you want to run Splicedock, installs the package, checks it with a real call and connects itself.',
     alt: 'Codex asks whether to install Splicedock from npm, as a container or from source.',
     seconds: 143,
     width: 1280,
