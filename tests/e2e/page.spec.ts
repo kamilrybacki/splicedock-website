@@ -51,7 +51,8 @@ test('pictures of the page for the report', { tag: ['@browsers', '@phone'] }, as
   await page.locator('[data-rig]').screenshot({ path: `screens/${project.name}-panel.png` });
   for (const image of await page.locator('img').all()) await image.scrollIntoViewIfNeeded();
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-  await page.screenshot({ path: `screens/${project.name}.png`, fullPage: true });
+  // At the phone's own resolution the page would be taller than WebKit can photograph.
+  await page.screenshot({ path: `screens/${project.name}.png`, fullPage: true, scale: 'css' });
 });
 
 test('commands and the config can be copied', async ({ page, context }) => {

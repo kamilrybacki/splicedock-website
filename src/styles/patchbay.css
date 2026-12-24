@@ -58,12 +58,17 @@
 
 /* ---- faceplate ---- */
 .bay { position: relative; }
-.device { filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.5)) drop-shadow(0 20px 20px rgb(0 0 0 / 0.45)); }
-.face {
-  --cut: 18px;
-  position: relative;
-  height: 100%;
-  color: var(--ink);
+/* The shadow is a box of its own. As a filter on the device it would be blurred again for every frame of the
+   signal, which costs Safari more than everything else in the panel. */
+.device { --cut: 18px; position: relative; isolation: isolate; }
+.device::before { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: 0 var(--cut) 0 var(--cut); box-shadow: 0 2px 2px rgb(0 0 0 / 0.5), 0 20px 40px rgb(0 0 0 / 0.45); }
+.face { position: relative; height: 100%; color: var(--ink); }
+/* Also apart from the moving parts, so that a frame of the signal does not have to be cut to shape. */
+.face::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
   background:
     linear-gradient(180deg, rgb(255 255 255 / 0.65), transparent 3px) no-repeat,
     linear-gradient(0deg, rgb(0 0 0 / 0.22), transparent 4px) no-repeat,
@@ -181,7 +186,8 @@
 .amount b { font-weight: 400; display: inline-block; min-width: 3ch; color: var(--chalk); font-variant-numeric: tabular-nums; }
 .amount input { width: 100%; min-height: 24px; accent-color: var(--chalk); }
 
-.tape { filter: drop-shadow(0 12px 12px rgb(0 0 0 / 0.4)); }
+.tape { position: relative; isolation: isolate; }
+.tape::before { content: ''; position: absolute; z-index: -1; inset: 0 0 8px; box-shadow: 0 12px 24px rgb(0 0 0 / 0.4); }
 .paper { --zig: 10px; min-height: 12rem; padding: 1rem 1.15rem 1.7rem; color: #1b1b19; background: linear-gradient(180deg, #8f8e88, #e4e3dd 7px, #f0efea 22px); mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--zig) 100%; }
 .paper table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 0.75rem; letter-spacing: -0.03em; line-height: 1.45; }
 .paper caption { padding-bottom: 0.4rem; text-align: left; font-family: var(--sans); font-size: 0.9375rem; letter-spacing: 0; }
