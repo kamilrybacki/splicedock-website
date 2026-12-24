@@ -1,7 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const WIDTHS = [375, 390, 430, 768, 1024, 1280, 1440, 1920];
+// 320 is what someone sees who zooms a 1280 pixel wide window to 400%.
+const WIDTHS = [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920];
 
 for (const width of WIDTHS) {
   test(`nothing is wider than the screen at ${width}px`, { tag: '@browsers' }, async ({ page }) => {

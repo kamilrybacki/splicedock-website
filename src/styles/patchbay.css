@@ -353,6 +353,13 @@ html:not(.js) .crosspoints td a { pointer-events: none; }
   .decide-bar:not([hidden]) + .calls { display: none; }
 }
 
+/* the smallest phones, and a desktop window zoomed to 400% */
+@container bay (max-width: 330px) {
+  .plate-face { padding-inline: 1px; font-size: 0.75rem; }
+  .rules { gap: 0.6rem; }
+  .rules li { gap: 0.4rem; }
+}
+
 /* ---- before the script runs, and without it ---- */
 html.js .rig:not([data-ready]) :is(.note, [data-status], .paper tbody, .lines, pre) { visibility: hidden; }
 html.js .rig:not([data-ready]) .track i { --p: 0 !important; }

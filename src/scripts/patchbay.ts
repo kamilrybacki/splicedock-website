@@ -272,8 +272,9 @@ function mount(rig: HTMLElement): void {
       select(callId, input.value as AgentId);
     }
     if (input.name === 'call') input.closest('.key')!.scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth', block: 'nearest', inline: 'center' });
-    history.replaceState(null, '', share());
     send();
+    // Last, because Safari throws when the address changes too often, such as with an arrow key held down.
+    history.replaceState(null, '', share());
   });
   amountInput.addEventListener('input', () => {
     amount = Number(amountInput.value);
