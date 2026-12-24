@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Patchbay from '../components/Patchbay.astro';
+import Wiring from '../components/Wiring.astro';
+import Listing from '../components/Listing.astro';
+import Approvals from '../components/Approvals.astro';
+import Guard from '../components/Guard.astro';
+import Recordings from '../components/Recordings.astro';
+import Install from '../components/Install.astro';
+import Questions from '../components/Questions.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/sections.css';
+---
+<Base>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Patchbay />
+    <Wiring />
+    <Listing />
+    <Approvals />
+    <Guard />
+    <Recordings />
+    <Install />
+    <Questions />
+  </main>
+  <Footer />
+</Base>
+<script>
+  import '../scripts/page';
+</script>

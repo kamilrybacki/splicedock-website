@@ -1,0 +1,75 @@
+@font-face { font-family: 'Space Grotesk'; font-weight: 400; font-display: swap; src: url('/fonts/space-grotesk-latin-400.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-weight: 500; font-display: swap; src: url('/fonts/space-grotesk-latin-500.woff2') format('woff2'); }
+@font-face { font-family: 'Space Mono'; font-weight: 400; font-display: swap; src: url('/fonts/space-mono-latin-400.woff2') format('woff2'); }
+/* Same widths and line boxes as the web fonts, so nothing moves when they arrive. */
+@font-face { font-family: 'Space Grotesk Fallback'; src: local('Arial'), local('Liberation Sans'); size-adjust: 110.9%; ascent-override: 88.8%; descent-override: 26.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Space Mono Fallback'; src: local('Courier New'), local('Liberation Mono'); size-adjust: 102%; ascent-override: 109.8%; descent-override: 35.4%; line-gap-override: 0%; }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  font-family: var(--sans);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  color: var(--chalk);
+  background: var(--graphite-1);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+img, svg, video { display: block; max-width: 100%; height: auto; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:where(ul[class], ol[class]) { list-style: none; padding: 0; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+a { color: inherit; text-decoration-color: var(--graphite-5); text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: currentColor; }
+h1, h2, h3 { font-weight: 500; line-height: 1.08; letter-spacing: -0.022em; text-wrap: balance; }
+h1 { font-size: var(--step-4); line-height: 0.98; letter-spacing: -0.042em; }
+h2 { font-size: var(--step-3); letter-spacing: -0.034em; }
+h3 { font-size: var(--step-1); line-height: 1.25; letter-spacing: -0.012em; }
+p { text-wrap: pretty; }
+code, pre, kbd, samp { font-family: var(--mono); font-size: 0.9em; letter-spacing: -0.01em; }
+strong { font-weight: 500; color: var(--chalk); }
+::selection { background: var(--ivory); color: var(--ink); }
+
+:focus-visible { outline: 2px solid var(--ivory-light); outline-offset: 3px; }
+
+.wrap { width: 100%; max-width: 90rem; margin-inline: auto; padding-inline: var(--gutter); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.muted { color: var(--chalk-2); }
+
+/* The product's own corner: cut at the top right and bottom left, like the mark. */
+.cut { clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+
+.button {
+  --cut: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.6rem 1.35rem;
+  border: 0;
+  background: var(--graphite-3);
+  color: var(--chalk);
+  font-weight: 500;
+  text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  transition: background-color 0.15s;
+}
+.button:hover { background: var(--graphite-4); }
+.button.primary { background: var(--ivory); color: var(--ink); }
+.button.primary:hover { background: var(--ivory-light); }
+/* clip-path would cut an outline off, so focus is drawn inside. */
+.button:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+
+.skip { position: absolute; left: var(--gutter); top: -6rem; z-index: 50; padding: 0.75rem 1.25rem; background: var(--ivory); color: var(--ink); }
+.skip:focus { top: 0.75rem; }
+
+html:not(.js) .needs-js { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

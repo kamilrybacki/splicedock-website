@@ -1,0 +1,1148 @@
+{
+ "gateway": "splicedock 7.7.2",
+ "note": "A real gateway with stub tools. Ids, hashes and times are normalised.",
+ "runs": [
+  {
+   "profile": "claude-code",
+   "call": "send-payment",
+   "tool": "pay__send",
+   "args": {
+    "amount": 250
+   },
+   "isError": true,
+   "text": "Approval required: {\"approval_id\":\"<uuid>\",\"op_hash\":\"<hash>\",\"canonical_argv\":[\"{\\\"amount\\\":250}\"],\"cwd\":\"args:v1\",\"level\":\"weak\",\"expires_at\":0,\"retry_hint\":\"Retry the SAME arguments with the same profile token after operator approval; any change to the arguments needs a new approval\"}. Retry the SAME arguments within 600s after approval (approval id: <uuid>).",
+   "audit": [
+    {
+     "tool": "send",
+     "decision": "deny",
+     "rule": "args_policy.big-payment",
+     "argv_len": 1
+    }
+   ],
+   "upstream": [],
+   "approval": {
+    "level": "weak"
+   },
+   "approved": {
+    "wait": "{\"status\":\"approved\"}",
+    "retry": {
+     "isError": false,
+     "text": "{\"status\":\"sent\"}"
+    },
+    "audit": [
+     {
+      "tool": "send",
+      "decision": "allow",
+      "rule": "args_policy.big-payment",
+      "argv_len": 1
+     },
+     {
+      "tool": "send",
+      "decision": "allow",
+      "argv_len": 1
+     }
+    ],
+    "upstream": [
+     {
+      "backend": "vault",
+      "path": "/v1/secret/data/pay"
+     },
+     {
+      "backend": "pay",
+      "headers": {
+       "authorization": "Bearer lab-pay-key-not-real",
+       "content-type": "application/json"
+      },
+      "body": {
+       "amount": 250
+      }
+     }
+    ],
+    "third": "Approval required: {\"approval_id\":\"<uuid>\",\"op_hash\":\"<hash>"
+   },
+   "rejected": {
+    "wait": "{\"status\":\"rejected\"}"
+   }
+  },
+  {
+   "profile": "claude-code",
+   "call": "send-payment-small",
+   "tool": "pay__send",
+   "args": {
+    "amount": 40
+   },
+   "isError": false,
+   "text": "{\"status\":\"sent\"}",
+   "audit": [
+    {
+     "tool": "send",
+     "decision": "allow",
+     "argv_len": 1
+    }
+   ],
+   "upstream": [
+    {
+     "backend": "vault",
+     "path": "/v1/secret/data/pay"
+    },
+    {
+     "backend": "pay",
+     "headers": {
+      "authorization": "Bearer lab-pay-key-not-real",
+      "content-type": "application/json"
+     },
+     "body": {
+      "amount": 40
+     }
+    }
+   ]
+  },
+  {
+   "profile": "claude-code",
+   "call": "send-payment-limit",
+   "tool": "pay__send",
+   "args": {
+    "amount": 100
+   },
+   "isError": false,
+   "text": "{\"status\":\"sent\"}",
+   "audit": [
+    {
+     "tool": "send",
+     "decision": "allow",
+     "argv_len": 1
+    }
+   ],
+   "upstream": [
+    {
+     "backend": "vault",
+     "path": "/v1/secret/data/pay"
+    },
+    {
+     "backend": "pay",
+     "headers": {
+      "authorization": "Bearer lab-pay-key-not-real",
+      "content-type": "application/json"
+     },
+     "body": {
+      "amount": 100
+     }
+    }
+   ]
+  },
+  {
+   "profile": "claude-code",
+   "call": "read-repo",
+   "tool": "gh__run",
+   "args": {
+    "args": [
+     "repo",
+     "view",
+     "kamilrybacki/splicedock"
+    ]
+   },
+   "isError": false,
+   "text": "name:\tkamilrybacki/splicedock\ndescription:\tMCP gateway: aggregates MCP servers, HTTP APIs and CLI tools behind one endpoint with per-profile credentials and approvals\n",
+   "audit": [
+    {
+     "tool": "gh",
+     "decision": "allow",
+     "argv_len": 3
+    }
+   ],
+   "upstream": []
+  },
+  {
+   "profile": "claude-code",
+   "call": "list-secrets",
+   "tool": "gh__run",
+   "args": {
+    "args": [
+     "secret",
+     "list",
+     "-R",
+     "kamilrybacki/splicedock"
+    ]
+   },
+   "isError": true,
+   "text": "Denied by policy.deny_subcommands",
+   "audit": [
+    {
+     "tool": "gh",
+     "decision": "deny",
+     "rule": "deny_subcommands",
+     "argv_len": 4
+    }
+   ],
+   "upstream": []
+  },
+  {
+   "profile": "claude-code",
+   "call": "fetch-bill",
+   "tool": "billing__summary",
+   "args": {},
+   "isError": false,
+   "text": "{\"month\":\"2026-12\",\"total\":412.5,\"currency\":\"USD\"}",
+   "audit": [
+    {
+     "tool": "summary",
+     "decision": "allow",
+     "argv_len": 0
+    }
+   ],
+   "upstream": [
+    {
+     "backend": "vault",
+     "path": "/v1/secret/data/billing"
+    },
+    {
+     "backend": "billing",
+     "headers": {
+      "x-api-key": "lab-billing-key-not-real"
+     }
+    }
+   ]
+  },
+  {
+   "profile": "claude-code",
+   "call": "leak-token",
+   "tool": "notes__create",
+   "args": {
+    "text": "Deploy with token [test token]"
+   },
+   "isError": true,
+   "text": "Call blocked by MCP Guard: outbound-secret (github-token)",
+   "audit": [
+    {
+     "tool": "notes",
+     "decision": "deny",
+     "rule": "mcp_guard.github-token",
+     "argv_len": 1
+    }
+   ],
+   "upstream": []
+  },
+  {
+   "profile": "claude-code",
+   "call": "find-skill",
+   "tool": "skills__list",
+   "args": {},
+   "isError": false,
+   "text": "{\"skills\":[{\"name\":\"refund-runbook\",\"description\":\"Steps for refunding a customer, including who signs off.\",\"uri\":\"skill://refund-runbook/SKILL.md\"},{\"name\":\"release-notes\",\"description\":\"Write release notes in the house format from merged pull requests.\",\"uri\":\"skill://release-notes/SKILL.md\"}]}",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "claude-code",
+   "call": "delete-repo",
+   "tool": "gh__run",
+   "args": {
+    "args": [
+     "repo",
+     "delete",
+     "acme/old-site",
+     "--yes"
+    ]
+   },
+   "isError": true,
+   "text": "Approval required: {\"approval_id\":\"<uuid>\",\"op_hash\":\"<hash>\",\"canonical_argv\":[\"repo\",\"delete\",\"acme/old-site\",\"--yes\"],\"cwd\":\"<cwd>\",\"level\":\"strong\",\"expires_at\":0,\"retry_hint\":\"Retry the SAME argv and cwd with the same profile token after operator approval; an approved request stays executable until its own expires_at\"}. Retry the SAME argv within 600s after approval (approval id: <uuid>).",
+   "audit": [
+    {
+     "tool": "gh",
+     "decision": "deny",
+     "rule": "approval_subcommand_paths",
+     "argv_len": 4
+    }
+   ],
+   "upstream": [],
+   "approval": {
+    "level": "strong"
+   }
+  },
+  {
+   "profile": "claude-code",
+   "call": "run-script",
+   "tool": "code_mode__execute",
+   "args": {
+    "code": "const skus = [\"P-100\", \"P-101\", \"P-102\"];\nconst results = await Promise.all(\n  skus.map((sku) => tools.call(\"catalog__lookup_product\", { sku })),\n);\nreturn results.map((r) => r.content[0].text);"
+   },
+   "isError": false,
+   "text": "{\"result\":[\"P-100: Desk lamp\",\"P-101: Monitor arm\",\"P-102: Cable tray\"],\"calls\":[{\"name\":\"catalog__lookup_product\",\"status\":\"ok\",\"duration_ms\":0},{\"name\":\"catalog__lookup_product\",\"status\":\"ok\",\"duration_ms\":0},{\"name\":\"catalog__lookup_product\",\"status\":\"ok\",\"duration_ms\":0}]}",
+   "audit": [
+    {
+     "tool": "catalog",
+     "decision": "allow",
+     "rule": "lookup_product",
+     "argv_len": 1
+    },
+    {
+     "tool": "catalog",
+     "decision": "allow",
+     "rule": "lookup_product",
+     "argv_len": 1
+    },
+    {
+     "tool": "catalog",
+     "decision": "allow",
+     "rule": "lookup_product",
+     "argv_len": 1
+    }
+   ],
+   "upstream": [
+    {
+     "backend": "catalog",
+     "headers": {},
+     "body": {
+      "name": "lookup_product",
+      "arguments": {
+       "sku": "P-102"
+      }
+     }
+    },
+    {
+     "backend": "catalog",
+     "headers": {},
+     "body": {
+      "name": "lookup_product",
+      "arguments": {
+       "sku": "P-100"
+      }
+     }
+    },
+    {
+     "backend": "catalog",
+     "headers": {},
+     "body": {
+      "name": "lookup_product",
+      "arguments": {
+       "sku": "P-101"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "profile": "codex",
+   "call": "send-payment",
+   "tool": "pay__send",
+   "args": {
+    "amount": 250
+   },
+   "isError": true,
+   "text": "Tool 'pay__send' not found for profile 'codex'",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "codex",
+   "call": "send-payment-small",
+   "tool": "pay__send",
+   "args": {
+    "amount": 40
+   },
+   "isError": true,
+   "text": "Tool 'pay__send' not found for profile 'codex'",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "codex",
+   "call": "send-payment-limit",
+   "tool": "pay__send",
+   "args": {
+    "amount": 100
+   },
+   "isError": true,
+   "text": "Tool 'pay__send' not found for profile 'codex'",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "codex",
+   "call": "read-repo",
+   "tool": "gh__run",
+   "args": {
+    "args": [
+     "repo",
+     "view",
+     "kamilrybacki/splicedock"
+    ]
+   },
+   "isError": false,
+   "text": "name:\tkamilrybacki/splicedock\ndescription:\tMCP gateway: aggregates MCP servers, HTTP APIs and CLI tools behind one endpoint with per-profile credentials and approvals\n",
+   "audit": [
+    {
+     "tool": "gh",
+     "decision": "allow",
+     "argv_len": 3
+    }
+   ],
+   "upstream": []
+  },
+  {
+   "profile": "codex",
+   "call": "list-secrets",
+   "tool": "gh__run",
+   "args": {
+    "args": [
+     "secret",
+     "list",
+     "-R",
+     "kamilrybacki/splicedock"
+    ]
+   },
+   "isError": true,
+   "text": "Denied by policy.deny_subcommands",
+   "audit": [
+    {
+     "tool": "gh",
+     "decision": "deny",
+     "rule": "deny_subcommands",
+     "argv_len": 4
+    }
+   ],
+   "upstream": []
+  },
+  {
+   "profile": "codex",
+   "call": "fetch-bill",
+   "tool": "billing__summary",
+   "args": {},
+   "isError": false,
+   "text": "{\"month\":\"2026-12\",\"total\":412.5,\"currency\":\"USD\"}",
+   "audit": [
+    {
+     "tool": "summary",
+     "decision": "allow",
+     "argv_len": 0
+    }
+   ],
+   "upstream": [
+    {
+     "backend": "vault",
+     "path": "/v1/secret/data/billing"
+    },
+    {
+     "backend": "billing",
+     "headers": {
+      "x-api-key": "lab-billing-key-not-real"
+     }
+    }
+   ]
+  },
+  {
+   "profile": "codex",
+   "call": "leak-token",
+   "tool": "notes__create",
+   "args": {
+    "text": "Deploy with token [test token]"
+   },
+   "isError": true,
+   "text": "Call blocked by MCP Guard: outbound-secret (github-token)",
+   "audit": [
+    {
+     "tool": "notes",
+     "decision": "deny",
+     "rule": "mcp_guard.github-token",
+     "argv_len": 1
+    }
+   ],
+   "upstream": []
+  },
+  {
+   "profile": "codex",
+   "call": "find-skill",
+   "tool": "skills__list",
+   "args": {},
+   "isError": false,
+   "text": "{\"skills\":[{\"name\":\"release-notes\",\"description\":\"Write release notes in the house format from merged pull requests.\",\"uri\":\"skill://release-notes/SKILL.md\"}]}",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "codex",
+   "call": "delete-repo",
+   "tool": "gh__run",
+   "args": {
+    "args": [
+     "repo",
+     "delete",
+     "acme/old-site",
+     "--yes"
+    ]
+   },
+   "isError": true,
+   "text": "Approval required: {\"approval_id\":\"<uuid>\",\"op_hash\":\"<hash>\",\"canonical_argv\":[\"repo\",\"delete\",\"acme/old-site\",\"--yes\"],\"cwd\":\"<cwd>\",\"level\":\"strong\",\"expires_at\":0,\"retry_hint\":\"Retry the SAME argv and cwd with the same profile token after operator approval; an approved request stays executable until its own expires_at\"}. Retry the SAME argv within 600s after approval (approval id: <uuid>).",
+   "audit": [
+    {
+     "tool": "gh",
+     "decision": "deny",
+     "rule": "approval_subcommand_paths",
+     "argv_len": 4
+    }
+   ],
+   "upstream": [],
+   "approval": {
+    "level": "strong"
+   }
+  },
+  {
+   "profile": "codex",
+   "call": "run-script",
+   "tool": "code_mode__execute",
+   "args": {
+    "code": "const skus = [\"P-100\", \"P-101\", \"P-102\"];\nconst results = await Promise.all(\n  skus.map((sku) => tools.call(\"catalog__lookup_product\", { sku })),\n);\nreturn results.map((r) => r.content[0].text);"
+   },
+   "isError": true,
+   "text": "Code Mode is disabled for this profile",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "cursor",
+   "call": "send-payment",
+   "tool": "pay__send",
+   "args": {
+    "amount": 250
+   },
+   "isError": true,
+   "text": "Tool 'pay__send' not found for profile 'cursor'",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "cursor",
+   "call": "send-payment-small",
+   "tool": "pay__send",
+   "args": {
+    "amount": 40
+   },
+   "isError": true,
+   "text": "Tool 'pay__send' not found for profile 'cursor'",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "cursor",
+   "call": "send-payment-limit",
+   "tool": "pay__send",
+   "args": {
+    "amount": 100
+   },
+   "isError": true,
+   "text": "Tool 'pay__send' not found for profile 'cursor'",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "cursor",
+   "call": "read-repo",
+   "tool": "gh__run",
+   "args": {
+    "args": [
+     "repo",
+     "view",
+     "kamilrybacki/splicedock"
+    ]
+   },
+   "isError": false,
+   "text": "name:\tkamilrybacki/splicedock\ndescription:\tMCP gateway: aggregates MCP servers, HTTP APIs and CLI tools behind one endpoint with per-profile credentials and approvals\n",
+   "audit": [
+    {
+     "tool": "gh",
+     "decision": "allow",
+     "argv_len": 3
+    }
+   ],
+   "upstream": []
+  },
+  {
+   "profile": "cursor",
+   "call": "list-secrets",
+   "tool": "gh__run",
+   "args": {
+    "args": [
+     "secret",
+     "list",
+     "-R",
+     "kamilrybacki/splicedock"
+    ]
+   },
+   "isError": true,
+   "text": "Denied by policy.deny_subcommands",
+   "audit": [
+    {
+     "tool": "gh",
+     "decision": "deny",
+     "rule": "deny_subcommands",
+     "argv_len": 4
+    }
+   ],
+   "upstream": []
+  },
+  {
+   "profile": "cursor",
+   "call": "fetch-bill",
+   "tool": "billing__summary",
+   "args": {},
+   "isError": true,
+   "text": "Tool 'billing__summary' not found for profile 'cursor'",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "cursor",
+   "call": "leak-token",
+   "tool": "notes__create",
+   "args": {
+    "text": "Deploy with token [test token]"
+   },
+   "isError": true,
+   "text": "Call blocked by MCP Guard: outbound-secret (github-token)",
+   "audit": [
+    {
+     "tool": "notes",
+     "decision": "deny",
+     "rule": "mcp_guard.github-token",
+     "argv_len": 1
+    }
+   ],
+   "upstream": []
+  },
+  {
+   "profile": "cursor",
+   "call": "find-skill",
+   "tool": "skills__list",
+   "args": {},
+   "isError": false,
+   "text": "{\"skills\":[{\"name\":\"release-notes\",\"description\":\"Write release notes in the house format from merged pull requests.\",\"uri\":\"skill://release-notes/SKILL.md\"}]}",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "cursor",
+   "call": "delete-repo",
+   "tool": "gh__run",
+   "args": {
+    "args": [
+     "repo",
+     "delete",
+     "acme/old-site",
+     "--yes"
+    ]
+   },
+   "isError": true,
+   "text": "Approval required: {\"approval_id\":\"<uuid>\",\"op_hash\":\"<hash>\",\"canonical_argv\":[\"repo\",\"delete\",\"acme/old-site\",\"--yes\"],\"cwd\":\"<cwd>\",\"level\":\"strong\",\"expires_at\":0,\"retry_hint\":\"Retry the SAME argv and cwd with the same profile token after operator approval; an approved request stays executable until its own expires_at\"}. Retry the SAME argv within 600s after approval (approval id: <uuid>).",
+   "audit": [
+    {
+     "tool": "gh",
+     "decision": "deny",
+     "rule": "approval_subcommand_paths",
+     "argv_len": 4
+    }
+   ],
+   "upstream": [],
+   "approval": {
+    "level": "strong"
+   }
+  },
+  {
+   "profile": "cursor",
+   "call": "run-script",
+   "tool": "code_mode__execute",
+   "args": {
+    "code": "const skus = [\"P-100\", \"P-101\", \"P-102\"];\nconst results = await Promise.all(\n  skus.map((sku) => tools.call(\"catalog__lookup_product\", { sku })),\n);\nreturn results.map((r) => r.content[0].text);"
+   },
+   "isError": false,
+   "text": "{\"result\":[\"P-100: Desk lamp\",\"P-101: Monitor arm\",\"P-102: Cable tray\"],\"calls\":[{\"name\":\"catalog__lookup_product\",\"status\":\"ok\",\"duration_ms\":0},{\"name\":\"catalog__lookup_product\",\"status\":\"ok\",\"duration_ms\":0},{\"name\":\"catalog__lookup_product\",\"status\":\"ok\",\"duration_ms\":0}]}",
+   "audit": [
+    {
+     "tool": "catalog",
+     "decision": "allow",
+     "rule": "lookup_product",
+     "argv_len": 1
+    },
+    {
+     "tool": "catalog",
+     "decision": "allow",
+     "rule": "lookup_product",
+     "argv_len": 1
+    },
+    {
+     "tool": "catalog",
+     "decision": "allow",
+     "rule": "lookup_product",
+     "argv_len": 1
+    }
+   ],
+   "upstream": [
+    {
+     "backend": "catalog",
+     "headers": {},
+     "body": {
+      "name": "lookup_product",
+      "arguments": {
+       "sku": "P-100"
+      }
+     }
+    },
+    {
+     "backend": "catalog",
+     "headers": {},
+     "body": {
+      "name": "lookup_product",
+      "arguments": {
+       "sku": "P-101"
+      }
+     }
+    },
+    {
+     "backend": "catalog",
+     "headers": {},
+     "body": {
+      "name": "lookup_product",
+      "arguments": {
+       "sku": "P-102"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "profile": "pi",
+   "call": "send-payment",
+   "tool": "pay__send",
+   "args": {
+    "amount": 250
+   },
+   "isError": true,
+   "text": "Tool 'pay__send' not found for profile 'pi'",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "pi",
+   "call": "send-payment-small",
+   "tool": "pay__send",
+   "args": {
+    "amount": 40
+   },
+   "isError": true,
+   "text": "Tool 'pay__send' not found for profile 'pi'",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "pi",
+   "call": "send-payment-limit",
+   "tool": "pay__send",
+   "args": {
+    "amount": 100
+   },
+   "isError": true,
+   "text": "Tool 'pay__send' not found for profile 'pi'",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "pi",
+   "call": "read-repo",
+   "tool": "gh__run",
+   "args": {
+    "args": [
+     "repo",
+     "view",
+     "kamilrybacki/splicedock"
+    ]
+   },
+   "isError": true,
+   "text": "Tool 'gh__run' not found for profile 'pi'",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "pi",
+   "call": "list-secrets",
+   "tool": "gh__run",
+   "args": {
+    "args": [
+     "secret",
+     "list",
+     "-R",
+     "kamilrybacki/splicedock"
+    ]
+   },
+   "isError": true,
+   "text": "Tool 'gh__run' not found for profile 'pi'",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "pi",
+   "call": "fetch-bill",
+   "tool": "billing__summary",
+   "args": {},
+   "isError": false,
+   "text": "{\"month\":\"2026-12\",\"total\":412.5,\"currency\":\"USD\"}",
+   "audit": [
+    {
+     "tool": "summary",
+     "decision": "allow",
+     "argv_len": 0
+    }
+   ],
+   "upstream": [
+    {
+     "backend": "vault",
+     "path": "/v1/secret/data/billing"
+    },
+    {
+     "backend": "billing",
+     "headers": {
+      "x-api-key": "lab-billing-key-not-real"
+     }
+    }
+   ]
+  },
+  {
+   "profile": "pi",
+   "call": "leak-token",
+   "tool": "notes__create",
+   "args": {
+    "text": "Deploy with token [test token]"
+   },
+   "isError": true,
+   "text": "Tool 'notes__create' not found for profile 'pi'",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "pi",
+   "call": "find-skill",
+   "tool": "skills__list",
+   "args": {},
+   "isError": false,
+   "text": "{\"skills\":[{\"name\":\"release-notes\",\"description\":\"Write release notes in the house format from merged pull requests.\",\"uri\":\"skill://release-notes/SKILL.md\"}]}",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "pi",
+   "call": "delete-repo",
+   "tool": "gh__run",
+   "args": {
+    "args": [
+     "repo",
+     "delete",
+     "acme/old-site",
+     "--yes"
+    ]
+   },
+   "isError": true,
+   "text": "Tool 'gh__run' not found for profile 'pi'",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "pi",
+   "call": "run-script",
+   "tool": "code_mode__execute",
+   "args": {
+    "code": "const skus = [\"P-100\", \"P-101\", \"P-102\"];\nconst results = await Promise.all(\n  skus.map((sku) => tools.call(\"catalog__lookup_product\", { sku })),\n);\nreturn results.map((r) => r.content[0].text);"
+   },
+   "isError": false,
+   "text": "{\"result\":[\"P-100: Desk lamp\",\"P-101: Monitor arm\",\"P-102: Cable tray\"],\"calls\":[{\"name\":\"catalog__lookup_product\",\"status\":\"ok\",\"duration_ms\":0},{\"name\":\"catalog__lookup_product\",\"status\":\"ok\",\"duration_ms\":0},{\"name\":\"catalog__lookup_product\",\"status\":\"ok\",\"duration_ms\":0}]}",
+   "audit": [
+    {
+     "tool": "catalog",
+     "decision": "allow",
+     "rule": "lookup_product",
+     "argv_len": 1
+    },
+    {
+     "tool": "catalog",
+     "decision": "allow",
+     "rule": "lookup_product",
+     "argv_len": 1
+    },
+    {
+     "tool": "catalog",
+     "decision": "allow",
+     "rule": "lookup_product",
+     "argv_len": 1
+    }
+   ],
+   "upstream": [
+    {
+     "backend": "catalog",
+     "headers": {},
+     "body": {
+      "name": "lookup_product",
+      "arguments": {
+       "sku": "P-100"
+      }
+     }
+    },
+    {
+     "backend": "catalog",
+     "headers": {},
+     "body": {
+      "name": "lookup_product",
+      "arguments": {
+       "sku": "P-101"
+      }
+     }
+    },
+    {
+     "backend": "catalog",
+     "headers": {},
+     "body": {
+      "name": "lookup_product",
+      "arguments": {
+       "sku": "P-102"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "profile": "support-bot",
+   "call": "send-payment",
+   "tool": "pay__send",
+   "args": {
+    "amount": 250
+   },
+   "isError": true,
+   "text": "Approval required: {\"approval_id\":\"<uuid>\",\"op_hash\":\"<hash>\",\"canonical_argv\":[\"{\\\"amount\\\":250}\"],\"cwd\":\"args:v1\",\"level\":\"weak\",\"expires_at\":0,\"retry_hint\":\"Retry the SAME arguments with the same profile token after operator approval; any change to the arguments needs a new approval\"}. Retry the SAME arguments within 600s after approval (approval id: <uuid>).",
+   "audit": [
+    {
+     "tool": "send",
+     "decision": "deny",
+     "rule": "args_policy.big-payment",
+     "argv_len": 1
+    }
+   ],
+   "upstream": [],
+   "approval": {
+    "level": "weak"
+   },
+   "approved": {
+    "wait": "{\"status\":\"approved\"}",
+    "retry": {
+     "isError": false,
+     "text": "{\"status\":\"sent\"}"
+    },
+    "audit": [
+     {
+      "tool": "send",
+      "decision": "allow",
+      "rule": "args_policy.big-payment",
+      "argv_len": 1
+     },
+     {
+      "tool": "send",
+      "decision": "allow",
+      "argv_len": 1
+     }
+    ],
+    "upstream": [
+     {
+      "backend": "vault",
+      "path": "/v1/secret/data/pay"
+     },
+     {
+      "backend": "pay",
+      "headers": {
+       "authorization": "Bearer lab-pay-key-not-real",
+       "content-type": "application/json"
+      },
+      "body": {
+       "amount": 250
+      }
+     }
+    ],
+    "third": "Approval required: {\"approval_id\":\"<uuid>\",\"op_hash\":\"<hash>"
+   },
+   "rejected": {
+    "wait": "{\"status\":\"rejected\"}"
+   }
+  },
+  {
+   "profile": "support-bot",
+   "call": "send-payment-small",
+   "tool": "pay__send",
+   "args": {
+    "amount": 40
+   },
+   "isError": false,
+   "text": "{\"status\":\"sent\"}",
+   "audit": [
+    {
+     "tool": "send",
+     "decision": "allow",
+     "argv_len": 1
+    }
+   ],
+   "upstream": [
+    {
+     "backend": "vault",
+     "path": "/v1/secret/data/pay"
+    },
+    {
+     "backend": "pay",
+     "headers": {
+      "authorization": "Bearer lab-pay-key-not-real",
+      "content-type": "application/json"
+     },
+     "body": {
+      "amount": 40
+     }
+    }
+   ]
+  },
+  {
+   "profile": "support-bot",
+   "call": "send-payment-limit",
+   "tool": "pay__send",
+   "args": {
+    "amount": 100
+   },
+   "isError": false,
+   "text": "{\"status\":\"sent\"}",
+   "audit": [
+    {
+     "tool": "send",
+     "decision": "allow",
+     "argv_len": 1
+    }
+   ],
+   "upstream": [
+    {
+     "backend": "vault",
+     "path": "/v1/secret/data/pay"
+    },
+    {
+     "backend": "pay",
+     "headers": {
+      "authorization": "Bearer lab-pay-key-not-real",
+      "content-type": "application/json"
+     },
+     "body": {
+      "amount": 100
+     }
+    }
+   ]
+  },
+  {
+   "profile": "support-bot",
+   "call": "read-repo",
+   "tool": "gh__run",
+   "args": {
+    "args": [
+     "repo",
+     "view",
+     "kamilrybacki/splicedock"
+    ]
+   },
+   "isError": true,
+   "text": "Tool 'gh__run' not found for profile 'support-bot'",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "support-bot",
+   "call": "list-secrets",
+   "tool": "gh__run",
+   "args": {
+    "args": [
+     "secret",
+     "list",
+     "-R",
+     "kamilrybacki/splicedock"
+    ]
+   },
+   "isError": true,
+   "text": "Tool 'gh__run' not found for profile 'support-bot'",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "support-bot",
+   "call": "fetch-bill",
+   "tool": "billing__summary",
+   "args": {},
+   "isError": false,
+   "text": "{\"month\":\"2026-12\",\"total\":412.5,\"currency\":\"USD\"}",
+   "audit": [
+    {
+     "tool": "summary",
+     "decision": "allow",
+     "argv_len": 0
+    }
+   ],
+   "upstream": [
+    {
+     "backend": "vault",
+     "path": "/v1/secret/data/billing"
+    },
+    {
+     "backend": "billing",
+     "headers": {
+      "x-api-key": "lab-billing-key-not-real"
+     }
+    }
+   ]
+  },
+  {
+   "profile": "support-bot",
+   "call": "leak-token",
+   "tool": "notes__create",
+   "args": {
+    "text": "Deploy with token [test token]"
+   },
+   "isError": true,
+   "text": "Tool 'notes__create' not found for profile 'support-bot'",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "support-bot",
+   "call": "find-skill",
+   "tool": "skills__list",
+   "args": {},
+   "isError": false,
+   "text": "{\"skills\":[{\"name\":\"refund-runbook\",\"description\":\"Steps for refunding a customer, including who signs off.\",\"uri\":\"skill://refund-runbook/SKILL.md\"}]}",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "support-bot",
+   "call": "delete-repo",
+   "tool": "gh__run",
+   "args": {
+    "args": [
+     "repo",
+     "delete",
+     "acme/old-site",
+     "--yes"
+    ]
+   },
+   "isError": true,
+   "text": "Tool 'gh__run' not found for profile 'support-bot'",
+   "audit": [],
+   "upstream": []
+  },
+  {
+   "profile": "support-bot",
+   "call": "run-script",
+   "tool": "code_mode__execute",
+   "args": {
+    "code": "const skus = [\"P-100\", \"P-101\", \"P-102\"];\nconst results = await Promise.all(\n  skus.map((sku) => tools.call(\"catalog__lookup_product\", { sku })),\n);\nreturn results.map((r) => r.content[0].text);"
+   },
+   "isError": true,
+   "text": "Code Mode is disabled for this profile",
+   "audit": [],
+   "upstream": []
+  }
+ ]
+}

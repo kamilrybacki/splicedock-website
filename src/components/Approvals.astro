@@ -1,0 +1,40 @@
+---
+import { VERSION, docs } from '../data/site';
+---
+<section class="approvals wrap" id="approvals" aria-labelledby="approvals-title">
+  <div class="approvals-text">
+    <h2 id="approvals-title">Approvals happen outside the agent</h2>
+    <p class="lead">
+      A held call goes to a queue that the agent can wait on but not answer. You see the exact arguments and the rule that stopped it, on
+      whatever screen is nearest.
+    </p>
+    <dl>
+      <div>
+        <dt>You approve one call</dt>
+        <dd>The same agent, the same arguments, the same working directory, once, within ten minutes. If the agent changes a digit, it has to ask again.</dd>
+      </div>
+      <div>
+        <dt>Some calls need a key in your hand</dt>
+        <dd>Mark a rule as strong and a tap is not enough. It takes a hardware security key, and passkeys that sync between devices are refused.</dd>
+      </div>
+      <div>
+        <dt>You can trace it later</dt>
+        <dd>The audit log keeps the time, the tool, the rule and the decision. It leaves the arguments out, because they may be private.</dd>
+      </div>
+    </dl>
+    <p><a href={docs('policies', 'approval')}>How approvals work</a></p>
+  </div>
+  <figure class="phone">
+    <img
+      src="/product/approvals-phone-780.webp"
+      srcset="/product/approvals-phone-390.webp 390w, /product/approvals-phone-780.webp 780w"
+      sizes="(min-width: 900px) 330px, 70vw"
+      width="780"
+      height="1688"
+      loading="lazy"
+      decoding="async"
+      alt="The approval queue on a phone. Two calls are waiting. The first is pay__send with an amount of 250, held by the rule big-payment, with Reject and Approve buttons at the bottom."
+    />
+    <figcaption>The approval queue in Splicedock {VERSION}, on a phone</figcaption>
+  </figure>
+</section>

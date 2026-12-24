@@ -1,0 +1,5 @@
+---
+interface Props { label?: string; target?: string }
+const { label = 'Copy', target } = Astro.props;
+---
+<button type="button" class="copy needs-js" data-copy={target ?? ''}><span aria-live="polite">{label}</span></button>

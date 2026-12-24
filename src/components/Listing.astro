@@ -1,0 +1,53 @@
+---
+import yaml from '../data/splicedock.yaml?raw';
+import Block from './ConfigBlock.astro';
+import Copy from './Copy.astro';
+import { VERSION, docs } from '../data/site';
+
+// Notes sit beside the lines they explain. Each entry names the first line of its block, so the page
+// always shows the file that was validated, in order. The blocks after FOLD_AFTER start folded.
+const FOLD_AFTER = 5;
+const notes: { from: string; text?: string; link?: [string, string] }[] = [
+  { from: 'profiles:', text: 'A token belongs to a profile. A tool that is not on the list does not exist for that agent: Codex cannot pay, and cannot see that paying is possible.', link: ['profiles', 'Profiles'] },
+  { from: 'tools:', text: 'An MCP server you already run. All its tools appear under one prefix.', link: ['tools', 'Connecting tools'] },
+  { from: '  - type: http', text: 'One HTTP endpoint becomes one tool. The key comes from Vault as the call leaves, and no agent ever holds it.', link: ['credentials', 'Credentials'] },
+  { from: '  - type: cli_passthrough', text: 'A command line becomes a tool. Arguments go to the program as a list, without a shell, and the token is minted for the call.' },
+  { from: 'policy_defaults:', text: 'Rules read the arguments. A payment above 100 waits for a person, and so does deleting a repo. gh secret is refused, whatever follows it.', link: ['access-policy', 'Access policy'] },
+  { from: 'credential_providers:', text: 'The program that mints the short-lived GitHub token.' },
+  { from: 'server:', text: 'Programs the gateway may start, and the address people use to approve with a security key.', link: ['self-hosting', 'Self-hosting'] },
+  { from: 'mcp_guard:', text: 'Off unless you turn it on.', link: ['guard', 'Guard'] },
+  { from: 'skills:', text: 'Skills are scanned, then offered over MCP to the profiles that list them.', link: ['skills', 'Skills'] },
+];
+const lines = yaml.trimEnd().split('\n');
+const starts = notes.map((note) => {
+  const at = lines.indexOf(note.from);
+  if (at < 0) throw new Error(`splicedock.yaml has no line "${note.from}"`);
+  return at;
+});
+const blocks = notes.map((note, i) => ({ ...note, code: lines.slice(starts[i], starts[i + 1] ?? lines.length).join('\n').trimEnd() }));
+if (starts[0] !== 0 || starts.some((s, i) => i > 0 && s <= starts[i - 1]!)) throw new Error('Notes must follow the order of splicedock.yaml');
+const shown = blocks.slice(0, FOLD_AFTER);
+const folded = blocks.slice(FOLD_AFTER);
+const foldedLines = folded.flatMap(({ code }) => code.split('\n')).filter((line) => line.trim()).length;
+---
+<section class="listing" id="config" aria-labelledby="config-title">
+  <div class="wrap">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="config-title">The rules are a file you can review</h2>
+        <p>
+          This is the setup behind the panel above, cut down to two agents and three tools. Splicedock {VERSION} accepts it as it stands.
+          Profiles, tools and policies can also be changed in the admin UI while the gateway runs.
+        </p>
+        <Copy label="Copy the whole file" target="#config-code" />
+      </div>
+      <div class="blocks" id="config-code">
+        {shown.map((block) => <Block {...block} />)}
+        <details>
+          <summary>The other {foldedLines} lines: server, token helper, Guard and skills</summary>
+          {folded.map((block) => <Block {...block} />)}
+        </details>
+      </div>
+    </div>
+  </div>
+</section>

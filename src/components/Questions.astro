@@ -1,0 +1,14 @@
+---
+import { QUESTIONS } from '../data/questions';
+---
+<section class="questions wrap" id="questions" aria-labelledby="questions-title">
+  <h2 id="questions-title">Questions</h2>
+  <div>
+    {QUESTIONS.map(({ q, a }) => (
+      <details>
+        <summary><h3>{q}</h3></summary>
+        <div class="answer" set:html={a} />
+      </details>
+    ))}
+  </div>
+</section>

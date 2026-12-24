@@ -1,0 +1,28 @@
+---
+import { RECORDINGS } from '../data/recordings';
+import { docs } from '../data/site';
+const first = RECORDINGS[0]!;
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const spoken = (s: number) => (s < 90 ? `${s} seconds` : `${Math.floor(s / 60)} minutes ${s % 60} seconds`);
+---
+<section class="recordings wrap" id="recordings" aria-labelledby="recordings-title">
+  <h2 id="recordings-title">Real agents using it</h2>
+  <div class="player" data-player>
+    <div class="monitor">
+      <video controls playsinline preload="none" width={first.width} height={first.height} poster={`/demos/${first.id}.webp`} aria-label={first.alt} data-video>
+        <source src={`/demos/${first.id}.mp4`} type="video/mp4" />
+      </video>
+    </div>
+    <ol>
+      {RECORDINGS.map((r, i) => (
+        <li>
+          <a href={`/demos/${r.id}.mp4`} data-recording={r.id} data-width={r.width} data-height={r.height} data-alt={r.alt} aria-current={i === 0 ? 'true' : undefined}>
+            <span>{r.title}</span>
+            <time datetime={`PT${r.seconds}S`}><span class="sr">, {spoken(r.seconds)}</span><span aria-hidden="true">{clock(r.seconds)}</span></time>
+          </a>
+          <p>{r.text} <a href={docs(r.page, r.hash)}>{r.link}</a></p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

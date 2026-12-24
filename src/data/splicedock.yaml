@@ -1,0 +1,67 @@
+profiles:
+  claude-code:
+    tools: ["gh__*", "pay__*", "notes__*"]
+    skills: ["release-notes", "refund-runbook"]
+    enable_code_mode: true
+  codex:
+    tools: ["gh__*", "notes__*"]
+    skills: ["release-notes"]
+
+tools:
+  - type: mcp_proxy
+    name: notes
+    service_dns: notes.internal
+    port: 8080
+    transport: streamable_http
+
+  - type: http
+    namespace: pay
+    name: send
+    description: Send a payment
+    method: POST
+    url: https://pay.example.com/send
+    params:
+      - { name: amount, in: body, required: true, format: json }
+    auth:
+      type: bearer
+      token: { from: "vault:secret/data/pay#api_key" }
+
+  - type: cli_passthrough
+    name: gh
+    description: GitHub CLI
+    command: gh
+    env:
+      - { name: GH_TOKEN, mint: github-app }
+
+policy_defaults:
+  send:
+    args:
+      rules:
+        - name: big-payment
+          when: { path: amount, gt: 100 }
+          action: approval
+  gh:
+    cli:
+      deny_subcommands: [secret]
+      allow_subcommand_paths: [[repo, view], [repo, delete]]
+      approval_subcommand_paths: [[repo, delete]]
+      audit: true
+
+credential_providers:
+  github-app:
+    type: command
+    command: /opt/mint-gh-token
+    output: { format: json, expires_in_field: expires_in }
+
+server:
+  cli_whitelist: [gh]
+  consent:
+    rp_id: example.com
+    origin: https://splicedock.example.com
+
+mcp_guard:
+  enabled: true
+
+skills:
+  enabled: true
+  dirs: [/etc/splicedock/skills]

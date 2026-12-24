@@ -1,0 +1,21 @@
+---
+import Mark from './Mark.astro';
+import { NPM, RELEASE_NOTES, REPO, VERSION, docs } from '../data/site';
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <Mark size={44} />
+      <p>Splicedock is an open-source, self-hosted MCP gateway. MIT licence. Made by <a href="https://github.com/kamilrybacki">Kamil Rybacki</a>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href={docs()}>Documentation</a>
+      <a href={REPO}>Source code</a>
+      <a href={RELEASE_NOTES}>Release {VERSION}</a>
+      <a href={NPM}>npm package</a>
+      <a href={`${REPO}/pkgs/container/splicedock`}>Container image</a>
+      <a href={`${REPO}/blob/main/SECURITY.md`}>Report a vulnerability</a>
+    </nav>
+    <p class="legal">Claude Code, Codex, Cursor and other product names belong to their owners, who do not endorse Splicedock. This site sets no cookies and has no analytics.</p>
+  </div>
+</footer>

@@ -1,0 +1,96 @@
+server:
+  port: 18788
+  host: 127.0.0.1
+  admin_port: 18789
+  admin_host: 127.0.0.1
+  cli_whitelist: [@LAB@/bin/gh]
+  consent:
+    rp_id: example.com
+    origin: https://splicedock.example.com
+
+profiles:
+  claude-code:
+    tools: ["gh__*", "pay__*", "billing__*", "notes__*", "catalog__*"]
+    skills: ["release-notes", "refund-runbook"]
+    enable_code_mode: true
+  codex:
+    tools: ["gh__*", "billing__*", "notes__*", "catalog__*"]
+    skills: ["release-notes"]
+  cursor:
+    tools: ["gh__*", "notes__*", "catalog__*"]
+    skills: ["release-notes"]
+    enable_code_mode: true
+  pi:
+    tools: ["billing__*", "catalog__*"]
+    skills: ["release-notes"]
+    enable_code_mode: true
+  support-bot:
+    tools: ["pay__*", "billing__*", "catalog__*"]
+    skills: ["refund-runbook"]
+
+credential_providers:
+  github-app:
+    type: command
+    command: node
+    args: [@LAB@/mint-gh.mjs]
+    output: { format: json, expires_in_field: expires_in }
+
+tools:
+  - type: cli_passthrough
+    name: gh
+    description: GitHub CLI
+    command: @LAB@/bin/gh
+    env:
+      - { name: GH_TOKEN, mint: github-app }
+  - type: http
+    namespace: pay
+    name: send
+    description: Send a payment
+    method: POST
+    url: http://127.0.0.1:19001/send
+    params:
+      - { name: amount, in: body, required: true, format: json }
+    auth:
+      type: bearer
+      token: { from: "vault:secret/data/pay#api_key" }
+  - type: http
+    namespace: billing
+    name: summary
+    description: Read this month's billing summary
+    method: GET
+    url: http://127.0.0.1:19001/v1/billing/summary
+    auth:
+      type: header
+      name: X-Api-Key
+      value: { from: "vault:secret/data/billing#api_key" }
+  - type: mcp_proxy
+    name: notes
+    service_dns: 127.0.0.1
+    port: 19001
+    transport: streamable_http
+  - type: mcp_proxy
+    name: catalog
+    service_dns: 127.0.0.1
+    port: 19002
+    transport: streamable_http
+
+policy_defaults:
+  gh:
+    cli:
+      allow_subcommand_paths: [["repo", "view"], ["pr", "list"], ["repo", "delete"], ["secret", "list"]]
+      approval_subcommand_paths: [["repo", "delete"]]
+      deny_subcommands: [secret]
+      audit: true
+  send:
+    args:
+      rules:
+        - name: big-payment
+          when: { path: amount, gt: 100 }
+          action: approval
+
+mcp_guard:
+  enabled: true
+
+skills:
+  enabled: true
+  dirs: [@LAB@/skills]

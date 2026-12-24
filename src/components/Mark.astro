@@ -1,0 +1,18 @@
+---
+// The Splicedock mark, inline so the header needs no request. Source: docs/web/assets/splicedock-mark.svg
+interface Props { size?: number; plain?: boolean }
+const { size = 36, plain = false } = Astro.props;
+---
+<svg class="mark" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+  {!plain && <path fill="#111" d="M0 0h42l6 6v42H6l-6-6z" />}
+  <g fill="none" stroke="#ededed" stroke-width="2" stroke-linejoin="bevel">
+    <path d="M8 14h2l4 4M8 24h5m-5 10h2l4-4M14 18v12" />
+    <path d="M14 18h2l8 12h2l8-12h2" />
+  </g>
+  <path fill="none" stroke="#f2edc4" stroke-width="2" stroke-linejoin="bevel" d="M14 30h2l8-12h2l8 12h2" />
+  <path fill="none" stroke="#111" stroke-width="5" d="m18 27 4-6m6 6 4-6" />
+  <path fill="none" stroke="#f2edc4" stroke-width="2" d="m17 28.5 6-9" />
+  <path fill="none" stroke="#ededed" stroke-width="2" d="m27 28.5 6-9" />
+  <path fill="#ededed" d="M4 12h4v4H4zm0 10h4v4H4zm0 10h4v4H4zM34 14h6l4 4v12l-4 4h-6z" />
+  <path fill="#111" d="M38 19h6v2h-6zm0 4h6v2h-6zm0 4h6v2h-6z" />
+</svg>

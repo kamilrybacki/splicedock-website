@@ -1,0 +1,204 @@
+---
+import '../styles/patchbay.css';
+import Mark from './Mark.astro';
+import { AGENTS, CALLS, DEFAULT_AMOUNT, LANES, PAYMENT_RULE, PINS, STAGES } from '../sim/model';
+import { route } from '../sim/gateway';
+import { PLATE_Y, TALL, cordMarkup, mergeMarkup, size, type Layout, type Side } from '../sim/geometry';
+import { received, summary, transcript } from '../sim/wording';
+import { VERSION } from '../data/site';
+
+// Rendered at build time as the finished first scenario: a payment waiting for approval. Without
+// JavaScript the drawing stays like this and the table below it covers the other calls.
+const agent = AGENTS[0]!;
+const call = CALLS[0]!;
+const trace = route(agent, call);
+const byStage = Object.fromEntries(trace.stages.map((s) => [s.stage, s]));
+const names = { profile: 'Profile', policy: 'Policy', approval: 'Approval', guard: 'Guard', credentials: 'Credentials' };
+const lit = (stage: string) => (byStage[stage] ? 1 : 0);
+const layouts: Layout[] = ['wide', 'tall'];
+const box = (layout: Layout, part: 'cord' | 'merge', side: Side) => {
+  const { width, height } = size(layout, part, side, TALL.width);
+  return `0 0 ${width} ${height}`;
+};
+const passed = (stage: string) => (['pass', 'skip'].includes(byStage[stage]?.state ?? '') ? 1 : 0);
+---
+
+<section class="patchbay" id="patchbay" aria-labelledby="patchbay-title">
+  <div class="wrap">
+    <div class="patchbay-intro">
+      <h2 id="patchbay-title">Send a call and see where it stops</h2>
+      <p>Simulation: nothing runs here. The answers were recorded from Splicedock {VERSION}.</p>
+    </div>
+
+    <div class="rig" data-rig data-lane={call.lane} data-outcome={trace.outcome} data-level={trace.level}>
+      <div class="dock needs-js">
+        <div class="decide-bar" data-decide-bar hidden>
+          <p data-decide-text></p>
+          <button type="button" class="ask reject" data-decide="rejected">Reject</button>
+          <button type="button" class="ask approve" data-decide="approved">Approve</button>
+        </div>
+        <fieldset class="calls">
+          <legend class="sr">Call to send</legend>
+          {
+            CALLS.map((c) => (
+              <label class="key">
+                <input type="radio" name="call" value={c.id} checked={c.id === call.id} />
+                <span class="key-cap">
+                  <i class="lamp" data-key-lamp={c.id} />
+                  {c.label}
+                </span>
+              </label>
+            ))
+          }
+        </fieldset>
+        <div class="side-keys">
+          <button type="button" data-again>Send again</button>
+          <button type="button" data-share>Copy link</button>
+        </div>
+      </div>
+
+      <div class="bay">
+        <fieldset class="agents">
+          <legend class="sr">Agent that sends the call</legend>
+          {
+            AGENTS.map((a, i) => (
+              <label class="plate agent" style={`--y:${PLATE_Y.in[i]}px`}>
+                <input type="radio" name="agent" value={a.id} checked={a.id === agent.id} />
+                <span class="plate-face">
+                  <span class="plate-name">{a.label}</span>
+                  <i class="jack" />
+                </span>
+              </label>
+            ))
+          }
+        </fieldset>
+
+        <div class="device">
+          <div class="face">
+            <div class="face-head">
+              <span class="badge"><Mark size={30} /> Splicedock</span>
+              <p class="display" data-display><i class="lamp" /><span data-status>{summary(agent, call, trace, call.args)}</span></p>
+            </div>
+
+            {layouts.map((layout) => (
+              <svg class={`merge merge-in ${layout}`} data-draw="merge" data-side="in" viewBox={box(layout, 'merge', 'in')} preserveAspectRatio="none" aria-hidden="true" set:html={mergeMarkup(layout, 'in')} />
+            ))}
+
+            <ol class="modules">
+              {
+                STAGES.map((stage) => (
+                  <li class="module" data-stage={stage} data-state={byStage[stage]?.state ?? 'idle'}>
+                    <h3>{names[stage]}</h3>
+                    <div class="widget">
+                      {stage === 'profile' && (
+                        <div class="pins" role="group" aria-label="What this agent may use">
+                          {PINS.map((pin) => (
+                            <button type="button" class="pin" data-pin={pin} aria-pressed={agent.pins.includes(pin) ? 'true' : 'false'}>
+                              <i />
+                              {pin}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                      {stage === 'policy' && (
+                        <ul class="rules" aria-hidden="true">
+                          <li data-rule="deny"><i class="lamp stop" />deny</li>
+                          <li data-rule="approval" data-on><i class="lamp hold" />approval</li>
+                          <li data-rule="allow"><i class="lamp go" />allow</li>
+                        </ul>
+                      )}
+                      {stage === 'approval' && (
+                        <div class="decide needs-js">
+                          <button type="button" class="ask approve" data-decide="approved" disabled><span data-approve-label>Approve</span></button>
+                          <button type="button" class="ask reject" data-decide="rejected" disabled>Reject</button>
+                        </div>
+                      )}
+                      {stage === 'guard' && (
+                        <svg class="scope" viewBox="0 0 88 62" width="88" height="62" aria-hidden="true">
+                          <rect class="glass" x="1" y="1" width="86" height="60" rx="6" />
+                          <g class="text"><path d="M12 16h38M12 25h52M12 34h26M12 43h46" /><path class="found" d="M42 34h34" /></g>
+                          <path class="beam" d="M10 8v46" />
+                        </svg>
+                      )}
+                      {stage === 'credentials' && (
+                        <svg class="keylock" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+                          <circle class="ring" cx="32" cy="32" r="29" />
+                          <circle class="core" cx="32" cy="32" r="20" />
+                          <g class="slit"><rect x="29.5" y="17" width="5" height="30" rx="1.5" /><circle cx="32" cy="24" r="4.5" /></g>
+                          <path class="tick" d="M32 1v6M63 32h-6" />
+                        </svg>
+                      )}
+                    </div>
+                    <div class="path" aria-hidden="true">
+                      <span class="track lead"><i data-part={`lead-${stage}`} data-wave="out" style={`--p:${lit(stage)}`} /><i data-part={`lead-${stage}`} data-wave="back" style={`--p:${lit(stage)}`} /></span>
+                      <span class="contact"><i class="blade" /></span>
+                      <span class="track tail"><i data-part={`tail-${stage}`} data-wave="out" style={`--p:${passed(stage)}`} /><i data-part={`tail-${stage}`} data-wave="back" style={`--p:${passed(stage)}`} /></span>
+                    </div>
+                    <p class="note" data-note>{byStage[stage]?.note ?? ''}</p>
+                  </li>
+                ))
+              }
+            </ol>
+
+            {layouts.map((layout) => (
+              <svg class={`merge merge-out ${layout}`} data-draw="merge" data-side="out" viewBox={box(layout, 'merge', 'out')} preserveAspectRatio="none" aria-hidden="true" set:html={mergeMarkup(layout, 'out')} />
+            ))}
+            <div class="slot" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <ul class="tools">
+          {
+            LANES.map((l, i) => (
+              <li class="plate tool" data-lane={l.id} style={`--y:${PLATE_Y.out[i]}px`}>
+                <span class="plate-face">
+                  <i class="jack" />
+                  <span class="plate-name">{l.label}<small>{l.detail}</small></span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+
+        {layouts.map((layout) => (['in', 'out'] as Side[]).map((side) => (
+          <svg class={`cords cords-${side} ${layout}`} data-draw="cord" data-side={side} viewBox={box(layout, 'cord', side)} preserveAspectRatio="none" aria-hidden="true" set:html={cordMarkup(layout, side, TALL.width)} />
+        )))}
+      </div>
+
+      <div class="readouts">
+        <div class="screen agent-view">
+          <h3>The agent</h3>
+          <ol class="lines" data-transcript tabindex="0" aria-label="Conversation between the agent and the gateway">
+            {transcript(agent, call, call.args, trace).map((line, i) => <li data-from={line.from} data-last={i === 1 ? '' : undefined}>{line.text}</li>)}
+          </ol>
+          <label class="amount needs-js" data-amount>
+            <span>Amount <output data-amount-value>{DEFAULT_AMOUNT}</output></span>
+            <input type="range" min="10" max="500" step="10" value={DEFAULT_AMOUNT} style={`--limit:${(PAYMENT_RULE.gt - 10) / 490}`} />
+          </label>
+        </div>
+
+        <div class="tape">
+          <div class="paper">
+            <table>
+              <caption>Audit log</caption>
+              <thead><tr><th scope="col">Time</th><th scope="col">Tool</th><th scope="col">Decision</th><th scope="col">Rule</th><th scope="col">Args</th></tr></thead>
+              <tbody data-audit>
+                {trace.audit.map((e) => <tr><td>20:52:05</td><td>{e.tool}</td><td data-decision={e.decision}>{e.decision}</td><td>{e.rule ?? ''}</td><td>{e.argv_len}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="screen tool-view">
+          <h3>The tool</h3>
+          <pre data-received tabindex="0" aria-label="What the tool received">{received(call, trace)}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="sr" aria-live="polite" data-announce></p>
+</section>
+
+<script>
+  import '../scripts/patchbay';
+</script>

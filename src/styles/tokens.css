@@ -1,0 +1,45 @@
+/* Four materials, three signals.
+   graphite: the room. chalk: anything you read. ivory: the gateway, and the one action that installs it.
+   go, hold, stop: decisions, the same colours the admin UI uses, and nothing else. */
+:root {
+  color-scheme: dark;
+
+  --graphite-0: #0b0b0a;
+  --graphite-1: #151514;
+  --graphite-2: #1f1f1d;
+  --graphite-3: #2b2b28;
+  --graphite-4: #3f3f3a;
+  --graphite-5: #5b5a53;
+
+  --chalk: #ededea;
+  --chalk-2: #bcbbb3;
+  --chalk-3: #96958c;
+
+  --ivory: #ece5bd;
+  --ivory-light: #f6f0d0;
+  --ivory-dark: #cfc798;
+  --ink: #11110f;
+  --ink-2: #4a4838;
+
+  --go: oklch(0.86 0.09 205);
+  --hold: oklch(0.84 0.14 66);
+  --stop: oklch(0.77 0.16 22);
+  --go-ink: oklch(0.46 0.09 215);
+  --hold-ink: oklch(0.5 0.12 58);
+  --stop-ink: oklch(0.5 0.18 25);
+
+  --sans: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, sans-serif;
+  --mono: 'Space Mono', 'Space Mono Fallback', ui-monospace, Menlo, Consolas, monospace;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3125rem;
+  --step-2: clamp(1.5rem, 1.32rem + 0.8vw, 1.9375rem);
+  --step-3: clamp(2rem, 1.55rem + 2vw, 3.125rem);
+  --step-4: clamp(2.5rem, 1.2rem + 4.6vw, 5.25rem);
+
+  --gutter: clamp(1rem, 0.55rem + 2vw, 2.5rem);
+  --measure: 38rem;
+  --cut: 14px;
+  --section: clamp(4.5rem, 3.4rem + 4.6vw, 8rem);
+}

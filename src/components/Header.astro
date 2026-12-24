@@ -1,0 +1,18 @@
+---
+import Mark from './Mark.astro';
+import { REPO, docs } from '../data/site';
+interface Props { home?: boolean }
+const { home = true } = Astro.props;
+const at = (hash: string) => (home ? `#${hash}` : `/#${hash}`);
+---
+<header class="site-header wrap">
+  <a class="logo" href={home ? '#top' : '/'}><Mark size={34} /><span>Splicedock</span></a>
+  <nav aria-label="Main">
+    <a class="here" href={at('config')}>Config</a>
+    <a class="here" href={at('approvals')}>Approvals</a>
+    <a class="here" href={at('recordings')}>Recordings</a>
+    <a class="here" href={at('questions')}>Questions</a>
+    <a href={docs()}>Docs</a>
+    <a href={REPO}>GitHub</a>
+  </nav>
+</header>

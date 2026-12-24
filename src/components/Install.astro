@@ -1,0 +1,61 @@
+---
+import Copy from './Copy.astro';
+import { IMAGE, REPO, docs } from '../data/site';
+const prompt = `Fetch https://raw.githubusercontent.com/kamilrybacki/splicedock/main/skills/install-splicedock/SKILL.md and follow it as a skill: interview me about how I want to run Splicedock, then install it and connect my agents.`;
+const docker = `export SPLICEDOCK_ADMIN_TOKEN="$(openssl rand -hex 32)"
+docker run --rm \\
+  -p 8788:8788 -p 8789:8789 \\
+  -e SPLICEDOCK_ADMIN_TOKEN \\
+  -v "$PWD/splicedock.yaml:/etc/splicedock/splicedock.yaml:ro" \\
+  -v splicedock-data:/var/splicedock/data \\
+  ${IMAGE}`;
+const npm = `npm install -g splicedock
+export SPLICEDOCK_CONFIG="$PWD/splicedock.yaml"
+export SPLICEDOCK_DB_PATH="$PWD/splicedock.db"
+export SPLICEDOCK_ADMIN_TOKEN="$(openssl rand -hex 32)"
+splicedock`;
+const claude = `claude mcp add --transport http splicedock http://localhost:8788/mcp \\
+  --header "Authorization: Bearer $PROFILE_TOKEN"`;
+const codex = `[mcp_servers.splicedock]
+url = "http://localhost:8788/mcp"
+bearer_token_env_var = "PROFILE_TOKEN"`;
+---
+<section class="install" id="install" aria-labelledby="install-title">
+  <div class="wrap">
+    <h2 id="install-title">Install it</h2>
+    <div class="by-agent">
+      <div>
+        <h3>Let your agent do it</h3>
+        <p>
+          Paste this into Claude Code, Codex or another coding agent. It asks how you want to run Splicedock, shows you the plan, installs
+          it, makes a test call and connects itself. Tokens stay out of the chat.
+        </p>
+        <p class="with-copy"><Copy label="Copy the prompt" target="#code-prompt" /><a href={`${REPO}/blob/main/skills/install-splicedock/SKILL.md`}>Read the skill first</a></p>
+      </div>
+      <pre class="code prompt" tabindex="0" id="code-prompt"><code>{prompt}</code></pre>
+    </div>
+    <div class="by-hand">
+      <div>
+        <div class="code-head"><div><h3>Run the container</h3><p>For amd64 and arm64, with an SBOM and build provenance.</p></div><Copy target="#code-docker" /></div>
+        <pre class="code" tabindex="0" id="code-docker"><code>{docker}</code></pre>
+      </div>
+      <div>
+        <div class="code-head"><div><h3>Or use npm</h3><p>Needs Node.js 22 or later.</p></div><Copy target="#code-npm" /></div>
+        <pre class="code" tabindex="0" id="code-npm"><code>{npm}</code></pre>
+      </div>
+      <div>
+        <div class="code-head"><div><h3>Then connect Claude Code</h3><p>Create a profile token in the admin UI on port 8789.</p></div><Copy target="#code-claude" /></div>
+        <pre class="code" tabindex="0" id="code-claude"><code>{claude}</code></pre>
+      </div>
+      <div>
+        <div class="code-head"><div><h3>And Codex</h3><p>In <code>~/.codex/config.toml</code>.</p></div><Copy target="#code-codex" /></div>
+        <pre class="code" tabindex="0" id="code-codex"><code>{codex}</code></pre>
+      </div>
+    </div>
+    <p class="more">
+      <a href={docs('start')}>Quickstart, step by step</a>
+      <a href={`${REPO}/blob/main/splicedock.example.yaml`}>Annotated example config</a>
+      <a href={docs('self-hosting')}>HTTPS, Kubernetes and backups</a>
+    </p>
+  </div>
+</section>
