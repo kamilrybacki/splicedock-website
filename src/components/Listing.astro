@@ -10,8 +10,8 @@ const FOLD_AFTER = 3;
 const notes: { from: string; text?: string; link?: [string, string, string?] }[] = [
   { from: 'profiles:', text: 'A token belongs to a profile. A tool that is not on the list does not exist for that agent: Codex cannot pay, and cannot see that paying is possible.', link: ['profiles', 'Profiles'] },
   { from: 'policy_defaults:', text: 'Rules read the arguments. A payment above 100 waits for a person, and so does deleting a repo. <code>gh secret</code> is refused, whatever follows it.', link: ['access-policy', 'Access policy'] },
-  { from: 'tools:', text: 'One HTTP endpoint becomes one tool. The key comes from Vault as the call leaves, and no agent ever holds it.', link: ['credentials', 'Credentials'] },
-  { from: '  - type: cli_passthrough', text: 'A command line becomes a tool. Arguments go to the program as a list, without a shell, and the token is minted for the call.', link: ['tools', 'Command-line tools', 'cli'] },
+  { from: 'tools:', text: 'One HTTP endpoint becomes one tool. The key comes from Vault and joins the call on its way out, so no agent ever holds it.', link: ['credentials', 'Credentials'] },
+  { from: '  - type: cli_passthrough', text: 'A command line becomes a tool. Arguments go to the program as a list, without a shell, and each profile gets its own short-lived token.', link: ['tools', 'Command-line tools', 'cli'] },
   { from: '  - type: mcp_proxy', text: 'An MCP server you already run. All its tools appear under one prefix.', link: ['tools', 'MCP servers', 'mcp'] },
   { from: 'credential_providers:', text: 'The program that mints the short-lived GitHub token.' },
   { from: 'server:', text: 'Programs the gateway may start, and the address people use to approve with a security key.', link: ['self-hosting', 'Self-hosting'] },

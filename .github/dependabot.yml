@@ -7,6 +7,13 @@ updates:
     groups:
       npm:
         update-types: [minor, patch]
+    ignore:
+      # @astrojs/check does not support TypeScript 7.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # Follows the Node version in .nvmrc.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:

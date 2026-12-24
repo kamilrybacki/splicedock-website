@@ -11,7 +11,7 @@ const a = (href: string, text: string) => `<a href="${href}">${text}</a>`;
 export const QUESTIONS: readonly Question[] = [
   {
     q: 'What is an MCP gateway?',
-    a: `<p>An MCP gateway is a server that sits between AI agents and the tools they call over the Model Context Protocol. Agents connect to the gateway instead of to each tool. The gateway knows which agent is calling, decides whether the call may run, adds the credentials and records the result.</p><p>Splicedock is an MCP gateway you run yourself. Besides MCP servers, it can offer HTTP APIs, command-line programs and skills as tools.</p>`,
+    a: `<p>An MCP gateway is a server that sits between AI agents and the tools they call over the Model Context Protocol. Agents connect to the gateway instead of to each tool. The gateway knows which agent is calling, decides whether the call may run, adds the credentials and keeps a log.</p><p>Splicedock is an MCP gateway you run yourself. Besides MCP servers, it can offer HTTP APIs, command-line programs and skills as tools.</p>`,
   },
   {
     q: 'How is it different from an API gateway or an AI gateway?',
@@ -27,7 +27,7 @@ export const QUESTIONS: readonly Question[] = [
   },
   {
     q: 'How do I keep API keys out of mcp.json?',
-    a: `<p>The agent only holds a token for the gateway. Keys for the tools stay behind it: Splicedock reads them from the environment or from Vault, or mints a short-lived one for each call, and adds them when the call leaves. If a command prints a secret that was injected, it is removed from the output. ${a(docs('credentials'), 'Credentials')}.</p>`,
+    a: `<p>The agent only holds a token for the gateway. Keys for the tools stay behind it: Splicedock reads them from the environment or from Vault, or gets a short-lived token for the profile, and adds them when the call leaves. If a command prints a secret that was injected, it is removed from the output. ${a(docs('credentials'), 'Credentials')}.</p>`,
   },
   {
     q: 'What happens while a call waits for approval?',
