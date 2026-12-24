@@ -155,6 +155,16 @@ test('changing the call in flight leaves nothing behind', async ({ page }) => {
   await expect(page.locator('[data-audit] tr')).toHaveCount(1);
 });
 
+test('what the agent sees fits its window at every width', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, 'send-payment');
+  await expect(status(page)).toHaveText(/^Held\./);
+  for (const width of [320, 375, 430, 768, 1024, 1160, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.locator('.lines').evaluate((el) => el.scrollHeight - el.clientHeight), `${width}px`).toBe(0);
+  }
+});
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 

@@ -268,7 +268,7 @@ html:not(.js) .crosspoints td a { pointer-events: none; }
   .slot { position: absolute; left: 50%; bottom: 14px; width: calc(var(--paper) + 26px); height: 12px; transform: translateX(-50%); background: #0c0c0b; box-shadow: 0 1px 0 rgb(255 255 255 / 0.7), inset 0 3px 3px #000; }
   .readouts { display: grid; grid-template-columns: minmax(0, 1fr) var(--paper) minmax(0, 1fr); gap: 1.5rem; align-items: start; margin-top: -20px; }
   .readouts .screen { margin-top: 44px; min-height: 8.5rem; }
-  .lines { height: 8.75rem; }
+  .lines { height: 10.7rem; }
 }
 
 /* ---- strip ---- */
