@@ -8,7 +8,8 @@ import { chromium } from '@playwright/test';
 import { serve } from './serve.mjs';
 
 const PUBLIC = new URL('../public/', import.meta.url);
-const mark = readFileSync(new URL('brand/splicedock-mark.svg', PUBLIC), 'utf8');
+/** The Splicedock mark. Every other icon is made from this file. */
+const mark = readFileSync(new URL('favicon.svg', PUBLIC), 'utf8');
 
 const server = await serve();
 const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
@@ -68,7 +69,6 @@ async function social() {
 }
 
 try {
-  writeFileSync(new URL('favicon.svg', PUBLIC), mark);
   writeFileSync(new URL('favicon.ico', PUBLIC), ico(await Promise.all([16, 32, 48].map(async (size) => ({ size, png: await icon(size) })))));
   writeFileSync(new URL('icon-192.png', PUBLIC), await icon(192));
   writeFileSync(new URL('icon-512.png', PUBLIC), await icon(512));

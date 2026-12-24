@@ -9,7 +9,7 @@ import { VERSION } from '../data/site';
 const FOLD_AFTER = 3;
 const notes: { from: string; text?: string; link?: [string, string, string?] }[] = [
   { from: 'profiles:', text: 'A token belongs to a profile. A tool that is not on the list does not exist for that agent: Codex cannot pay, and cannot see that paying is possible.', link: ['profiles', 'Profiles'] },
-  { from: 'policy_defaults:', text: 'Rules read the arguments. A payment above 100 waits for a person, and so does deleting a repo. gh secret is refused, whatever follows it.', link: ['access-policy', 'Access policy'] },
+  { from: 'policy_defaults:', text: 'Rules read the arguments. A payment above 100 waits for a person, and so does deleting a repo. <code>gh secret</code> is refused, whatever follows it.', link: ['access-policy', 'Access policy'] },
   { from: 'tools:', text: 'One HTTP endpoint becomes one tool. The key comes from Vault as the call leaves, and no agent ever holds it.', link: ['credentials', 'Credentials'] },
   { from: '  - type: cli_passthrough', text: 'A command line becomes a tool. Arguments go to the program as a list, without a shell, and the token is minted for the call.', link: ['tools', 'Command-line tools', 'cli'] },
   { from: '  - type: mcp_proxy', text: 'An MCP server you already run. All its tools appear under one prefix.', link: ['tools', 'MCP servers', 'mcp'] },
@@ -35,11 +35,13 @@ const foldedLines = folded.flatMap(({ code }) => code.split('\n')).filter((line)
     <div class="sheet">
       <div class="sheet-head">
         <h2 id="config-title">The rules are a file you can review</h2>
-        <p>
-          This is the setup behind the panel above, cut down to two agents and three tools. Splicedock {VERSION} accepts it as it stands.
-          Profiles, tools and policies can also be changed in the admin UI while the gateway runs.
-        </p>
-        <Copy label="Copy the whole file" target="#config-code" />
+        <div>
+          <p>
+            This is the setup behind the panel above, cut down to two agents and three tools. Splicedock {VERSION} accepts it as it stands.
+            Profiles, tools and policies can also be changed in the admin UI while the gateway runs.
+          </p>
+          <Copy label="Copy the whole file" target="#config-code" />
+        </div>
       </div>
       <div class="blocks" id="config-code">
         {shown.map((block) => <Block {...block} />)}

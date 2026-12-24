@@ -17,22 +17,27 @@ main > .patchbay { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); }
 .hero-side p { max-width: 38rem; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); line-height: 1.5; color: var(--chalk-2); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .actions .plain { padding: 0.6rem 0.5rem; }
-@media (min-width: 60rem) and (max-width: 71.99rem) {
+@media (min-width: 60rem) and (max-width: 77.99rem) {
   .hero h1 { font-size: 5.8vw; }
   .hero h1 span:last-child { display: block; }
+  .hero-side p { max-width: 45rem; }
 }
-@media (min-width: 72rem) {
+@media (min-width: 78rem) {
   .hero { grid-template-columns: auto minmax(0, 1fr); align-items: end; }
   .hero h1 span { display: block; }
   .hero-side { padding-bottom: 0.5rem; }
 }
-@media (max-width: 29.99rem) { .actions .button { flex: 1 1 100%; } .hero h1 { font-size: clamp(2.25rem, 11.4vw, 3rem); } }
+@media (max-width: 29.99rem) {
+  .hero h1 { font-size: clamp(2.25rem, 11.4vw, 3rem); }
+  .actions .button { flex: 1 1 100%; }
+  .actions .plain { padding-inline: 0; }
+}
 
 /* ---- wiring ---- */
 .wiring { display: grid; gap: 2.5rem clamp(2rem, 4vw, 5rem); }
-.wiring-head { display: grid; gap: 1rem 4rem; align-items: end; }
+.wiring-head { display: grid; gap: inherit; row-gap: 1rem; align-items: end; }
 .wiring-head p { max-width: 36rem; color: var(--chalk-2); }
-.wiring svg { width: 100%; }
+.wiring svg { width: 100%; overflow: visible; }
 .wiring figure { container-type: inline-size; min-width: 0; }
 /* The drawing scales with its column, the text should not: sizes are in drawing units. */
 .wiring text { fill: var(--chalk); font-size: 15.5px; letter-spacing: -0.01em; }
@@ -49,16 +54,17 @@ main > .patchbay { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); }
 .wiring figcaption { margin-top: 1rem; max-width: 34rem; color: var(--chalk-2); }
 @media (min-width: 42rem) {
   .wiring { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .wiring-head { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .wiring-head { grid-column: 1 / -1; grid-template-columns: subgrid; }
 }
 
 /* ---- config on paper ---- */
 .sheet { --cut: clamp(18px, 2.4vw, 34px); padding: clamp(1.5rem, 0.6rem + 3.6vw, 4.25rem) clamp(1.1rem, 0.2rem + 3.6vw, 4.25rem) clamp(2rem, 1rem + 3.6vw, 4.5rem); background: #e9e8e2; color: #1b1b19; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
 .sheet a { text-decoration-color: #8a897f; }
 .sheet :focus-visible { outline-color: #1b1b19; }
-.sheet-head { display: grid; gap: 1rem 2.5rem; margin-bottom: clamp(2rem, 1rem + 2.5vw, 3.25rem); }
+.sheet-head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 1rem + 2.5vw, 3.25rem); }
 .sheet-head h2 { max-width: 13ch; }
 .sheet-head p { max-width: 36rem; color: #46453e; }
+.sheet-head .copy { margin-top: 1.25rem; }
 .block pre { margin-inline: -0.5rem; font-size: 0.9375rem; line-height: 1.52; overflow-x: auto; scrollbar-width: thin; }
 .block code { font-size: inherit; }
 .block .l { display: block; width: max-content; min-width: 100%; padding-inline: 0.5rem; }
@@ -70,12 +76,10 @@ main > .patchbay { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); }
 .blocks details[open] summary { margin-bottom: 1.4rem; }
 @media (max-width: 55.99rem) {
   .block { display: flex; flex-direction: column-reverse; gap: 0.6rem; }
-  .sheet-head .copy { justify-self: start; }
 }
 @media (min-width: 56rem) {
-  .sheet-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
-  .block { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4.5rem); }
-  .block p { max-width: 27rem; padding-top: 0.6rem; border-top: 2px solid #1b1b19; align-self: start; }
+  .sheet-head, .block { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4.5rem); }
+  .block p { padding-top: 0.6rem; border-top: 2px solid #1b1b19; align-self: start; }
 }
 
 /* ---- copy buttons and code ---- */
@@ -90,15 +94,16 @@ main > .patchbay { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); }
 /* ---- approvals ---- */
 .approvals { display: grid; gap: 3rem clamp(2rem, 6vw, 7rem); align-items: center; }
 .approvals-text { display: grid; gap: 1.5rem; }
+.approvals-text > p:first-of-type { max-width: 38rem; color: var(--chalk-2); }
 .approvals dl { display: grid; margin-top: 0.75rem; border-top: 1px solid var(--graphite-4); }
 .approvals dl > div { display: grid; gap: 0.35rem 2.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--graphite-4); }
 .approvals dt { font-size: var(--step-1); font-weight: 500; line-height: 1.25; letter-spacing: -0.012em; }
 .approvals dd { color: var(--chalk-2); max-width: 34rem; }
-.phone { justify-self: center; }
-.phone img { width: min(330px, 74vw); height: auto; padding: 9px; background: #050505; border-radius: 46px; box-shadow: 0 0 0 1.5px #55544d, 0 0 0 5px #1d1d1b, 0 30px 50px -10px rgb(0 0 0 / 0.65); }
+.phone { justify-self: center; width: var(--phone, 290px); }
+.phone img { width: 100%; height: auto; padding: 9px; background: #050505; border-radius: 42px; box-shadow: 0 0 0 1.5px #55544d, 0 0 0 5px #1d1d1b, 0 30px 50px -10px rgb(0 0 0 / 0.65); }
 .phone figcaption { margin-top: 1.4rem; font-size: 0.9375rem; color: var(--chalk-3); text-align: center; text-wrap: balance; }
-@media (min-width: 40rem) { .approvals dl > div { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); } }
-@media (min-width: 60rem) { .approvals { grid-template-columns: minmax(0, 1fr) auto; } }
+@media (min-width: 42rem) { .approvals { grid-template-columns: minmax(0, 1fr) auto; } .phone { --phone: 260px; } }
+@media (min-width: 60rem) { .approvals dl > div { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); } .phone { --phone: 330px; } }
 
 /* ---- guard ---- */
 .guard { display: grid; gap: 2.25rem clamp(2rem, 5vw, 5rem); }
@@ -139,7 +144,7 @@ html.js .player li:not(:has([aria-current])) p { display: none; }
 .by-agent p { margin-top: 0.75rem; max-width: 34rem; }
 .by-agent a { text-decoration-color: #8d8a78; }
 .by-agent a:focus-visible { outline-color: var(--ink); }
-.by-agent .code { padding: 1.4rem 1.5rem 1.5rem; background: #10100f; color: var(--chalk); font-size: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: inset 0 2px 5px #000, 0 1px 0 rgb(255 255 255 / 0.6); }
+.by-agent .code { padding: 1.4rem 1.5rem 1.5rem; background: #10100f; color: var(--chalk); font-size: clamp(0.875rem, 0.8rem + 0.4vw, 1rem); white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: inset 0 2px 5px #000, 0 1px 0 rgb(255 255 255 / 0.6); }
 .with-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
 .by-agent .with-copy { margin-top: 1.4rem; }
 .by-hand { display: grid; gap: 2.5rem 3rem; margin-top: 3rem; }
@@ -155,6 +160,7 @@ html.js .player li:not(:has([aria-current])) p { display: none; }
 
 /* ---- questions ---- */
 .questions { display: grid; gap: 2rem 4rem; }
+.questions-head p { margin-top: 1rem; color: var(--chalk-2); }
 .questions details { border-top: 1px solid var(--graphite-4); }
 .questions details:last-child { border-bottom: 1px solid var(--graphite-4); }
 .questions summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.05rem; cursor: pointer; list-style: none; }

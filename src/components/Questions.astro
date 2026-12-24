@@ -1,11 +1,15 @@
 ---
 import { QUESTIONS } from '../data/questions';
+import { REPO } from '../data/site';
 ---
 <section class="questions wrap" id="questions" aria-labelledby="questions-title">
-  <h2 id="questions-title">Questions</h2>
+  <div class="questions-head">
+    <h2 id="questions-title">Questions</h2>
+    <p>Not answered here? <a href={`${REPO}/issues`}>Open an issue</a>.</p>
+  </div>
   <div>
-    {QUESTIONS.map(({ q, a }) => (
-      <details>
+    {QUESTIONS.map(({ q, a }, i) => (
+      <details open={i === 0}>
         <summary><h3>{q}</h3></summary>
         <div class="answer" set:html={a} />
       </details>

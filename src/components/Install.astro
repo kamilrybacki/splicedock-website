@@ -32,7 +32,7 @@ bearer_token_env_var = "PROFILE_TOKEN"`;
         </p>
         <p class="with-copy"><Copy label="Copy the prompt" target="#code-prompt" /><a href={`${REPO}/blob/main/skills/install-splicedock/SKILL.md`}>Read the skill first</a></p>
       </div>
-      <pre class="code prompt" tabindex="0" id="code-prompt"><code>{prompt}</code></pre>
+      <pre class="code prompt" tabindex="0" id="code-prompt"><code>{prompt.split(/(?<=[/.])(?=\S)/).map((part) => <>{part}<wbr /></>)}</code></pre>
     </div>
     <div class="by-hand">
       <div>

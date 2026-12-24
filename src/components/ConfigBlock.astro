@@ -7,5 +7,5 @@ const MARKED = /^\s+(tools: \[|token: \{|command: gh|when: |action: approval|den
 ---
 <div class="block">
   <pre tabindex="0"><code>{code.split('\n').map((line) => <span class:list={['l', MARKED.test(line) && 'marked']}>{line}{'\n'}</span>)}</code></pre>
-  {text && <p>{text} {link && <a href={docs(link[0], link[2])}>{link[1]}</a>}</p>}
+  {text && <p><Fragment set:html={text} />{' '}{link && <a href={docs(link[0], link[2])}>{link[1]}</a>}</p>}
 </div>

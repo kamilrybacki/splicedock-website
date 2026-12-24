@@ -168,8 +168,8 @@ const passed = (stage: string) => (['pass', 'skip'].includes(byStage[stage]?.sta
 
       <div class="readouts">
         <div class="screen agent-view">
-          <h3>What the agent sees</h3>
-          <ol class="lines" data-transcript tabindex="0" aria-label="Conversation between the agent and the gateway">
+          <h3 id="transcript-title">What the agent sees</h3>
+          <ol class="lines" data-transcript tabindex="0" aria-labelledby="transcript-title">
             {transcript(agent, call, call.args, trace).map((line, i) => <li data-from={line.from} data-last={i === 1 ? '' : undefined}>{line.text}</li>)}
           </ol>
           <label class="amount needs-js" data-amount>
@@ -191,8 +191,8 @@ const passed = (stage: string) => (['pass', 'skip'].includes(byStage[stage]?.sta
         </div>
 
         <div class="screen tool-view">
-          <h3>What the tool gets</h3>
-          <pre data-received tabindex="0" aria-label="What the tool received">{received(call, trace)}</pre>
+          <h3 id="received-title">What the tool gets</h3>
+          <pre data-received tabindex="0" role="group" aria-labelledby="received-title">{received(call, trace)}</pre>
         </div>
       </div>
     </div>

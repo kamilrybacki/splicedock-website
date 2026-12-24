@@ -196,7 +196,8 @@ function mount(rig: HTMLElement): void {
       receivedBox.textContent = received(call(), trace);
     } else if (cue.type === 'turn') {
       rig.dataset.outcome = trace.outcome;
-      print(trace.audit);
+      // A rejection adds nothing: the entry from when the call was held stays the only one.
+      if (trace.outcome !== 'rejected') print(trace.audit);
       if (trace.outcome !== 'done') receivedBox.textContent = received(call(), trace);
     } else if (cue.type === 'answer') {
       showLines(transcript(agent(), call(), args(), trace, before));
@@ -284,8 +285,11 @@ function mount(rig: HTMLElement): void {
     if (button.dataset.decide) decide(button.dataset.decide as Decision);
     else if (button.hasAttribute('data-again')) send();
     else if (button.hasAttribute('data-share')) {
-      await navigator.clipboard.writeText(new URL(share(), location.href).href);
-      button.textContent = 'Copied';
+      history.replaceState(null, '', share());
+      button.textContent = await navigator.clipboard.writeText(location.href).then(
+        () => 'Copied',
+        () => 'It is in the address bar',
+      );
       setTimeout(() => (button.textContent = 'Copy link'), 1600);
     } else if (button.dataset.pin) {
       const pin = button.dataset.pin as PinId;
@@ -307,10 +311,17 @@ function mount(rig: HTMLElement): void {
     return linked;
   };
   const linked = fromLink();
-  addEventListener('hashchange', () => {
+  const follow = () => {
     if (!fromLink()) return;
     rig.scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth' });
+    one(`input[name='call'][value='${callId}']`).focus({ preventScroll: true });
     send();
+  };
+  addEventListener('hashchange', follow);
+  // The address already names the selected call, so a link to that same call changes nothing by itself.
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>("a[href^='#call=']");
+    if (link?.hash === location.hash) follow();
   });
   clearStages();
   auditBody.replaceChildren();
