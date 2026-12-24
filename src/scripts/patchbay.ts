@@ -129,10 +129,21 @@ function mount(rig: HTMLElement): void {
     while (auditBody.children.length > MAX_ROWS) auditBody.lastElementChild!.remove();
   };
 
+  /** On phones the keys are a row that scrolls sideways. This moves only the row, never the page. */
+  const showKey = (behavior: ScrollBehavior = 'instant') => {
+    const key = one(`input[name='call'][value='${callId}']`).closest<HTMLElement>('.key')!;
+    const row = key.parentElement!;
+    const [at, box] = [key.getBoundingClientRect(), row.getBoundingClientRect()];
+    row.scrollBy({ left: at.left + at.width / 2 - box.left - box.width / 2, behavior });
+  };
+
   const canDecide = (on: boolean, level?: 'weak' | 'strong') => {
     for (const button of all<HTMLButtonElement>('.module [data-decide]')) button.disabled = !on;
     for (const button of all<HTMLButtonElement>("[data-decide='approved']")) button.textContent = level === 'strong' ? 'Touch key' : 'Approve';
+    const keysReturn = !on && !decideBar.hidden;
     decideBar.hidden = !on;
+    // The row was not displayed, which resets how far it was scrolled.
+    if (keysReturn) showKey();
     if (on) one('[data-decide-text]').textContent = callId === 'send-payment' ? `Send a payment of ${amount}?` : 'Delete the repo acme/old-site?';
   };
 
@@ -271,7 +282,7 @@ function mount(rig: HTMLElement): void {
       for (const lamp of all('[data-key-lamp]')) delete lamp.dataset.lit;
       select(callId, input.value as AgentId);
     }
-    if (input.name === 'call') input.closest('.key')!.scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth', block: 'nearest', inline: 'center' });
+    if (input.name === 'call') showKey(calm.matches ? 'instant' : 'smooth');
     send();
     // Last, because Safari throws when the address changes too often, such as with an arrow key held down.
     history.replaceState(null, '', share());
@@ -309,6 +320,7 @@ function mount(rig: HTMLElement): void {
     select(linked ? (asked.get('call') as CallId) : callId, AGENTS.some((a) => a.id === asked.get('agent')) ? (asked.get('agent') as AgentId) : agentId);
     one<HTMLInputElement>(`input[name='call'][value='${callId}']`).checked = true;
     one<HTMLInputElement>(`input[name='agent'][value='${agentId}']`).checked = true;
+    if (linked) showKey();
     return linked;
   };
   const linked = fromLink();

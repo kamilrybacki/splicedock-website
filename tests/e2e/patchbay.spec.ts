@@ -170,4 +170,16 @@ test.describe('on a phone', () => {
     await expect(page.locator('.calls')).toBeVisible();
     await expect(bar).toBeHidden();
   });
+
+  test('the chosen call stays in view, from a link and after a decision', { tag: '@phone' }, async ({ page }) => {
+    const chosen = page.locator('.key', { has: page.locator('input:checked') });
+    await open(page, 'run-script');
+    await expect(chosen).toContainText('Run a script');
+    await expect(chosen).toBeInViewport({ ratio: 1 });
+    await open(page, 'delete-repo');
+    await page.locator('[data-decide-bar]').getByRole('button', { name: 'Reject' }).tap();
+    await expect(status(page)).toHaveText('Rejected. The call never ran.');
+    await expect(chosen).toContainText('Delete a repo');
+    await expect(chosen).toBeInViewport({ ratio: 1 });
+  });
 });
