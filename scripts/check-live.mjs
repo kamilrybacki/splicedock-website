@@ -17,7 +17,8 @@ function report(ok, what, found) {
   if (!ok) failed++;
   console.log(`${ok ? 'ok  ' : 'FAIL'}  ${what}${ok ? '' : `\n      found: ${found}`}`);
 }
-const lookup = (name, type) => dns.resolve(name, type).catch((error) => (error.code === 'ENODATA' ? [] : [error.code]));
+const lookup = (name, type) => dns.resolve(name, type).catch((error) => (error.code === 'ENODATA' ? [] : [error.code === 'ENOTFOUND' ? 'no such name' : error.code]));
+const written = (record) => (typeof record === 'string' ? record : Array.isArray(record) ? record.join('') : JSON.stringify(record));
 const same = (a, b) => [...a].sort().join() === [...b].sort().join();
 async function get(address) {
   try {
@@ -30,7 +31,13 @@ async function get(address) {
 const seen = (r) => (r.status ? `${r.status} ${r.to || r.type}` : r.error);
 
 if (base === SITE) {
-  const [a, aaaa, www, caa] = await Promise.all([lookup(HOST, 'A'), lookup(HOST, 'AAAA'), lookup(`www.${HOST}`, 'CNAME'), lookup(HOST, 'CAA')]);
+  const names = [[HOST, 'NS'], [HOST, 'A'], [HOST, 'AAAA'], [HOST, 'CAA'], [HOST, 'TXT'], [`www.${HOST}`, 'CNAME'], [`docs.${HOST}`, 'CNAME'], [`any-other-name.${HOST}`, 'CNAME'], [`any-other-name.${HOST}`, 'A']];
+  const answers = await Promise.all(names.map(([name, type]) => lookup(name, type)));
+  console.log('Public DNS records now. An answer for any-other-name means there is a * record.');
+  names.forEach(([name, type], i) => console.log(`      ${name} ${type}: ${answers[i].map(written).join(', ') || 'none'}`));
+  console.log('');
+
+  const [, a, aaaa, caa, , www] = answers;
   report(same(a, IPV4), `${HOST} has the four A records of GitHub Pages`, a.join(', '));
   report(same(aaaa, IPV6), `${HOST} has the four AAAA records of GitHub Pages`, aaaa.join(', '));
   report(same(www, [PAGES]), `www.${HOST} is a CNAME for ${PAGES}`, www.join(', '));

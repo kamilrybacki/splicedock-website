@@ -50,3 +50,14 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node scripts/try-install.mjs ${{ matrix.way }}
+
+  # Start this workflow by hand after a change to DNS or Pages to see the site from the outside.
+  site:
+    name: The published site
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - *checkout
+      - *node
+      - run: node scripts/check-live.mjs
