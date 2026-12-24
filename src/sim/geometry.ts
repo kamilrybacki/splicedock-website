@@ -92,7 +92,7 @@ const waves = (part: string, id: string, d: string) =>
     .join('');
 
 // Neutral rubber, slightly different per cord so they stay apart where they cross.
-const TONES = ['#78766c', '#626058', '#84827a', '#575650', '#6d6b63'];
+const TONES = ['#767676', '#606060', '#828282', '#565656', '#6b6b6b'];
 
 const plug = ({ x, y }: Point) =>
   `<circle class="skirt" cx="${x}" cy="${y}" r="10.5"/><circle class="cap" cx="${x}" cy="${y}" r="7"/><path class="glint" d="M${n(x - 3.8)} ${y - 1.5}a4.5 4.5 0 0 1 4-3"/>`;

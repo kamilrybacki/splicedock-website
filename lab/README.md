@@ -10,10 +10,11 @@ npm run record
 ```
 
 It first starts the gateway with `src/data/splicedock.yaml`, the file that the website shows, because the page
-says that Splicedock accepts it. Then it starts the panel's configuration with the stubs on localhost, sends
-every call as every agent, approves and rejects the calls that wait, and writes
-`tests/fixtures/recorded-<version>.json`. `npm test` in the repository root then checks that
-`src/sim/gateway.ts` gives the same answers, the same audit entries and the same calls to the tools.
+says that Splicedock accepts it, and compares the colours of the admin UI with `src/styles/tokens.css`. Then it
+starts the panel's configuration with the stubs on localhost, sends every call as every agent, approves and
+rejects the calls that wait, and writes `tests/fixtures/recorded-<version>.json`. `npm test` in the repository
+root then checks that `src/sim/gateway.ts` gives the same answers, the same audit entries and the same calls to
+the tools.
 
 | File | What it is |
 | --- | --- |
@@ -22,7 +23,7 @@ every call as every agent, approves and rejects the calls that wait, and writes
 | `bin/gh`, `mint-gh.mjs` | A stub `gh` and a helper that mints a made-up token for it. |
 | `skills/` | Two small skills. |
 | `security-key.mjs` | A security key made of software, to approve `gh repo delete`. New certificates on every run. |
-| `check-page-config.mjs` | Starts the gateway with the file on the page. |
+| `check-page.mjs` | Starts the gateway with the file on the page, and compares the colours. |
 | `record.mjs` | The recorder. |
 
 ## When Splicedock releases a new version

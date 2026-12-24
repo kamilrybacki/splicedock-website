@@ -4,7 +4,7 @@
   "type": "module",
   "description": "A real Splicedock with stub tools, used to record what the patchbay on the website should answer.",
   "scripts": {
-    "record": "node check-page-config.mjs && node record.mjs"
+    "record": "node check-page.mjs && node record.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

@@ -3,7 +3,7 @@
 ## When Splicedock releases a new version
 
 1. Record the answers again, see [`lab/README.md`](../lab/README.md). This also checks that the new version still
-   accepts the config file on the page:
+   accepts the config file on the page, and that the admin UI still has the colours in `src/styles/tokens.css`:
 
    ```bash
    cd lab && npm install splicedock@NEW_VERSION --save-exact && npm run record

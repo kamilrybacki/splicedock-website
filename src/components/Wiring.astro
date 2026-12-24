@@ -9,7 +9,7 @@ const LEFT_PLATE = 176;
 const RIGHT_PLATE = 146;
 const agentY = (i: number) => 46 + i * ((H - 92) / (agents.length - 1));
 const toolY = (i: number) => 26 + i * ((H - 52) / (tools.length - 1));
-const TONES = ['#8b897e', '#65635a', '#a09e92', '#57564f', '#7a786d', '#949287'];
+const TONES = ['#898989', '#636363', '#9d9d9d', '#565656', '#787878', '#929292'];
 const n = (v: number) => Math.round(v * 10) / 10;
 
 function hang(x0: number, y0: number, x1: number, y1: number, k: number) {
@@ -52,9 +52,9 @@ const after = [
         {id === 'after' && (
           <g>
             <path class="gate" d={`M${LEFT} ${H / 2 - 104}H${RIGHT - 14}L${RIGHT} ${H / 2 - 90}V${H / 2 + 104}H${LEFT + 14}L${LEFT} ${H / 2 + 90}Z`} />
-            <g transform={`translate(${MID - 24} ${H / 2 - 24})`} fill="none" stroke="#11110f" stroke-width="2.4" stroke-linejoin="bevel">
+            <g transform={`translate(${MID - 24} ${H / 2 - 24})`} fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="bevel">
               <path d="M8 14h2l4 4M8 24h5m-5 10h2l4-4M14 18v12M14 18h2l8 12h2l8-12h2M14 30h2l8-12h2l8 12h2" />
-              <path fill="#11110f" stroke="none" d="M4 12h4v4H4zm0 10h4v4H4zm0 10h4v4H4zM34 14h6l4 4v12l-4 4h-6z" />
+              <path fill="var(--ink)" stroke="none" d="M4 12h4v4H4zm0 10h4v4H4zm0 10h4v4H4zM34 14h6l4 4v12l-4 4h-6z" />
             </g>
           </g>
         )}

@@ -1,28 +1,38 @@
-/* Four materials, three signals.
+/* The product's own colours: the dark theme of the admin UI, value for value. The comments name the variable
+   there, and `npm run record` in lab/ compares them with the release.
    graphite: the room. chalk: anything you read. ivory: the gateway, and the one action that installs it.
-   go, hold, stop: decisions, the same colours the admin UI uses, and nothing else. */
+   go, hold, stop: decisions, and nothing else. */
 :root {
   color-scheme: dark;
 
-  --graphite-0: #0b0b0a;
-  --graphite-1: #151514;
-  --graphite-3: #2b2b28;
-  --graphite-4: #3f3f3a;
-  --graphite-5: #5b5a53;
+  --graphite-1: oklch(0.145 0 0); /* background */
+  --graphite-2: oklch(0.205 0 0); /* popover */
+  --graphite-3: oklch(0.29 0 0); /* border */
+  --graphite-4: oklch(0.36 0 0); /* input */
+  --graphite-5: oklch(0.42 0 0); /* border-strong */
 
-  --chalk: #ededea;
-  --chalk-2: #bcbbb3;
-  --chalk-3: #96958c;
+  --chalk: oklch(0.94 0 0); /* foreground */
+  --chalk-2: oklch(0.75 0 0); /* muted-foreground */
+  --chalk-3: oklch(0.66 0 0); /* faint */
 
-  --ivory: #ece5bd;
-  --ivory-light: #f6f0d0;
-  --ink: #11110f;
+  --ivory: oklch(0.94 0.075 100); /* primary */
+  --ink: oklch(0.15 0 0); /* primary-foreground */
 
-  --go: oklch(0.86 0.09 205);
-  --hold: oklch(0.84 0.14 66);
-  --stop: oklch(0.77 0.16 22);
-  --go-ink: oklch(0.46 0.09 215);
-  --stop-ink: oklch(0.5 0.18 25);
+  --go: oklch(0.86 0.09 205); /* success */
+  --hold: oklch(0.84 0.14 66); /* warning */
+  --stop: oklch(0.77 0.16 22); /* destructive */
+
+  /* The light theme, for the config file and the audit log. */
+  --sheet: oklch(0.935 0 0); /* secondary */
+  --sheet-line: oklch(0.86 0 0); /* border */
+  --sheet-ink: oklch(0.17 0 0); /* foreground */
+  --sheet-ink-2: oklch(0.44 0 0); /* muted-foreground */
+  --go-ink: oklch(0.48 0.1 220); /* success */
+  --stop-ink: oklch(0.52 0.19 25); /* destructive */
+
+  /* The faceplate: the same cream with light falling on it from above. */
+  --ivory-light: color-mix(in oklab, var(--ivory), white 40%);
+  --faceplate: linear-gradient(177deg, var(--ivory-light), var(--ivory) 40%, color-mix(in oklab, var(--ivory), black 3%));
 
   --sans: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, sans-serif;
   --mono: 'Space Mono', 'Space Mono Fallback', ui-monospace, Menlo, Consolas, monospace;

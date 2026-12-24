@@ -5,12 +5,12 @@
 .lost svg { width: 100%; max-width: 36rem; overflow: visible; }
 .lost .strip { fill: var(--ivory); }
 .lost .nut { fill: #a9a48a; stroke: #3b3a30; stroke-width: 2; }
-.lost .hole { fill: #0b0b0a; }
+.lost .hole { fill: var(--graphite-1); }
 .lost .loose path { fill: none; stroke-linecap: round; }
 .lost .shade { stroke: #000; stroke-width: 15; opacity: 0.3; }
-.lost .skin { stroke: #84827a; stroke-width: 14; }
+.lost .skin { stroke: #828282; stroke-width: 14; }
 .lost .shine { stroke: #fff; stroke-width: 2.5; opacity: 0.25; }
-.lost .loose .skirt { fill: #2c2c29; stroke: #050505; stroke-width: 1.5; }
-.lost .cap { fill: #55544d; }
-.lost .loose .tip { fill: #cfcdc2; }
+.lost .loose .skirt { fill: #2c2c2c; stroke: #050505; stroke-width: 1.5; }
+.lost .cap { fill: #545454; }
+.lost .loose .tip { fill: #cdcdcd; }
 @media (min-width: 60rem) { .lost { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }

@@ -6,22 +6,29 @@ Splicedock is a patchbay between agents and tools, so the page is built around o
 a cream faceplate, the only bright object in a dark room. Everything else is quiet so that it stays the thing
 people remember.
 
-## Materials and signals
+## Colour, type and logo
 
-| | Token | Use |
-| --- | --- | --- |
-| Graphite | `--graphite-*` | The room |
-| Chalk | `--chalk*` | Everything you read, and the sheet with the config file |
-| Ivory | `--ivory*` | The gateway, and the Install panel that gives you one |
-| Cyan | `--go` | A call went through |
-| Amber | `--hold` | A call is waiting for a person |
-| Coral | `--stop` | A call was stopped |
+All of it is the product's own, so that the site, the admin UI and the documentation read as one thing.
 
-The three signal colours are the admin UI's own. They are never decoration, and never the only sign: the word
-stands next to the lamp.
+| | Token | In the admin UI | Use |
+| --- | --- | --- | --- |
+| Graphite | `--graphite-*` | background, borders | The room |
+| Chalk | `--chalk*` | foreground, muted text | Everything you read |
+| Ivory | `--ivory` | primary | The gateway, and the Install panel that gives you one |
+| Cyan | `--go` | success | A call went through |
+| Amber | `--hold` | warning | A call is waiting for a person |
+| Coral | `--stop` | destructive | A call was stopped |
+| Sheet | `--sheet*` | the light theme | The config file and the audit log |
 
-Type is Space Grotesk in two weights. Space Mono appears only where the thing is literally code: commands,
-tool names, answers from the gateway. The cut corners and crossed wires come from the Splicedock logo.
+`src/styles/tokens.css` names the variable behind every value, and `lab/check-page.mjs` compares them with the
+running product. The documentation has the same theme, with two shades a little darker: cyan and faint grey.
+Greys are neutral. The warmth comes from the ivory alone, and shades of it are only used on the faceplate.
+
+The three signal colours are never decoration, and never the only sign: the word stands next to the lamp.
+
+Type is Space Grotesk, 400 for text and 700 for names and headings, as in the product. Space Mono appears only
+where the thing is literally code: commands, tool names, answers from the gateway. The cut corners and crossed
+wires come from the Splicedock logo.
 
 ## The panel
 
@@ -57,3 +64,5 @@ example and a table of every agent and call.
 3. **Whole page.** Headings share columns with the figures below them. The hero stays in one column until two
    have room. The first question is open. Two fonts, two brand files and unused styles were removed. A browser
    test found that the log said the wrong thing after a rejection, and that was corrected.
+4. **Brand.** Side by side with the admin UI, the ivory was paler, the greys warmer and the headings lighter than
+   in the product. All three now have its values.

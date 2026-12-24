@@ -1,8 +1,9 @@
 @font-face { font-family: 'Space Grotesk'; font-weight: 400; font-display: swap; src: url('/fonts/space-grotesk-latin-400.woff2') format('woff2'); }
-@font-face { font-family: 'Space Grotesk'; font-weight: 500; font-display: swap; src: url('/fonts/space-grotesk-latin-500.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-weight: 700; font-display: swap; src: url('/fonts/space-grotesk-latin-700.woff2') format('woff2'); }
 @font-face { font-family: 'Space Mono'; font-weight: 400; font-display: swap; src: url('/fonts/space-mono-latin-400.woff2') format('woff2'); }
 /* Same widths and line boxes as the web fonts, so nothing moves when they arrive. */
-@font-face { font-family: 'Space Grotesk Fallback'; src: local('Arial'), local('Liberation Sans'); size-adjust: 110.9%; ascent-override: 88.8%; descent-override: 26.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Space Grotesk Fallback'; font-weight: 400; src: local('Arial'), local('Liberation Sans'); size-adjust: 109.1%; ascent-override: 90.2%; descent-override: 26.8%; line-gap-override: 0%; }
+@font-face { font-family: 'Space Grotesk Fallback'; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 101.7%; ascent-override: 96.8%; descent-override: 28.7%; line-gap-override: 0%; }
 @font-face { font-family: 'Space Mono Fallback'; src: local('Courier New'), local('Liberation Mono'); size-adjust: 102%; ascent-override: 109.8%; descent-override: 35.4%; line-gap-override: 0%; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -24,16 +25,16 @@ button { cursor: pointer; }
 fieldset { border: 0; padding: 0; min-width: 0; }
 a { color: inherit; text-decoration-color: var(--graphite-5); text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-color: currentColor; }
-h1, h2, h3 { font-weight: 500; line-height: 1.08; letter-spacing: -0.022em; text-wrap: balance; }
+h1, h2, h3 { font-weight: 700; line-height: 1.08; letter-spacing: -0.022em; text-wrap: balance; }
 h1 { font-size: var(--step-4); line-height: 0.98; letter-spacing: -0.042em; }
 h2 { font-size: var(--step-3); letter-spacing: -0.034em; }
 h3 { font-size: var(--step-1); line-height: 1.25; letter-spacing: -0.012em; }
 p { text-wrap: pretty; }
 code, pre, kbd, samp { font-family: var(--mono); font-size: 0.9em; letter-spacing: -0.01em; }
-strong { font-weight: 500; color: var(--chalk); }
+strong { font-weight: 700; color: var(--chalk); }
 ::selection { background: var(--ivory); color: var(--ink); }
 
-:focus-visible { outline: 2px solid var(--ivory-light); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
 
 .wrap { width: 100%; max-width: 90rem; margin-inline: auto; padding-inline: var(--gutter); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -52,7 +53,7 @@ strong { font-weight: 500; color: var(--chalk); }
   border: 0;
   background: var(--graphite-3);
   color: var(--chalk);
-  font-weight: 500;
+  font-weight: 700;
   text-decoration: none;
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
   transition: background-color 0.15s;

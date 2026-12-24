@@ -18,7 +18,8 @@ splicedock > splicedock.log 2>&1 &`;
 const token = `export PROFILE_TOKEN="$(curl -sS http://localhost:8789/api/v1/profile-tokens \\
   -H "Authorization: Bearer $SPLICEDOCK_ADMIN_TOKEN" -H "Content-Type: application/json" \\
   -d '{"profile":"demo","agent":"claude-code","expires_in_seconds":2592000}' | jq -r .data.token)"`;
-const claude = `claude mcp add --transport http splicedock http://localhost:8788/mcp \\
+const claude = `claude mcp add --transport http \\
+  splicedock http://localhost:8788/mcp \\
   --header "Authorization: Bearer $PROFILE_TOKEN"`;
 const codex = `[mcp_servers.splicedock]
 url = "http://localhost:8788/mcp"
