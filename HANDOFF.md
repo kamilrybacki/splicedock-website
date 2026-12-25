@@ -34,7 +34,7 @@ Firefox and WebKit, axe, and Lighthouse with at least 95 in every category.
 - The install commands are run as shown, from an empty folder, by `.github/workflows/outside.yml`. Change the
   page and that workflow tells you whether they still work.
 - Colour means a decision. Nothing else on the page gets cyan, amber or coral.
-- Nothing is deployed until the owner says so: `.github/workflows/deploy.yml` only runs by hand.
+- Every change on `main` is published by `.github/workflows/deploy.yml`. `main` only takes pull requests.
 
 ## When Splicedock has a new release
 

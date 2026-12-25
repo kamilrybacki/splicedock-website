@@ -28,7 +28,5 @@ the tools.
 
 ## When Splicedock releases a new version
 
-1. Set the new version in `lab/package.json`, run `npm install` and `npm run record`.
-2. Set `VERSION` and `RELEASED` in `src/data/site.ts`, and the file name in `tests/unit/gateway.test.ts`.
-3. Run `npm test`. A failing test means the product changed how it answers. Change `src/sim/gateway.ts`, not
-   the recording.
+`.github/workflows/release.yml` records it, see [`docs/MAINTENANCE.md`](../docs/MAINTENANCE.md). A failing `npm test`
+means the product changed how it answers. Change `src/sim/gateway.ts`, not the recording.

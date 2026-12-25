@@ -1,0 +1,129 @@
+name: New Splicedock release
+
+# Looks for a new release every hour and opens a pull request that brings the site to it. Merging it publishes the site.
+# Needs Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: new-release
+  cancel-in-progress: false
+
+jobs:
+  # Runs the new version, so it may only read.
+  prepare:
+    name: Look for a release and record it
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      version: ${{ steps.look.outputs.version }}
+      tests: ${{ steps.test.outcome }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Look for a release without a pull request
+        id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          found="$(node scripts/new-release.mjs --check)"
+          read -r version date <<< "$found" || true
+          if [ -n "$version" ]; then
+            # Closed ones count too: whoever closed it did not want it.
+            known="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "release/v${version}" --state all --json number --jq length)"
+            if [ "$known" = 0 ]; then printf 'version=%s\ndate=%s\n' "$version" "$date" >> "$GITHUB_OUTPUT"; fi
+          fi
+      - if: steps.look.outputs.version
+        run: npm ci
+      - name: Install the release in the lab and record its answers
+        if: steps.look.outputs.version
+        run: node scripts/new-release.mjs "$VERSION" "$DATE"
+        env:
+          VERSION: ${{ steps.look.outputs.version }}
+          DATE: ${{ steps.look.outputs.date }}
+      - name: Compare the simulation with the new answers
+        id: test
+        if: steps.look.outputs.version
+        continue-on-error: true
+        run: npm test
+      - if: steps.look.outputs.version
+        run: |
+          git add -A
+          git diff --cached --binary > "$RUNNER_TEMP/release.patch"
+      - if: steps.look.outputs.version
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: ${{ runner.temp }}/release.patch
+          retention-days: 14
+
+  propose:
+    name: Open the pull request
+    needs: prepare
+    if: needs.prepare.outputs.version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # start CI on the branch
+      contents: write # push the branch
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.prepare.outputs.version }}
+      TESTS: ${{ needs.prepare.outputs.tests }}
+      BRANCH: release/v${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: ${{ runner.temp }}
+      - name: Push the branch and open the pull request
+        run: |
+          set -euo pipefail
+          git switch -c "$BRANCH"
+          git apply --index "$RUNNER_TEMP/release.patch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "feat: describe Splicedock ${VERSION}"
+          # Without a pull request, a branch can only be left over from a run that failed.
+          git push --force origin "$BRANCH"
+
+          run="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          title="feat: describe Splicedock ${VERSION}"
+          draft=()
+          note="The simulation gives the same answers as the new version. Merging this publishes the site."
+          if [ "$TESTS" != success ]; then
+            title="${title} (needs work)"
+            draft=(--draft)
+            note="**The simulation does not match the new version.** [The run](${run}) shows where. Change \`src/sim/gateway.ts\`, not the recording. If there is no recording, the lab did not finish."
+          fi
+          cat > "$RUNNER_TEMP/body.md" <<BODY
+          Splicedock ${VERSION} is out: [release notes](https://github.com/kamilrybacki/splicedock/releases/tag/v${VERSION}), [changelog](https://github.com/kamilrybacki/splicedock/blob/v${VERSION}/CHANGELOG.md).
+
+          ${note}
+
+          This changes the version, the release date and the recorded answers. For a person to decide:
+
+          - Does the changelog make a sentence on the page wrong, or is something new worth a sentence? Compare it with \`docs/PRODUCT-FACTS.md\`.
+          - Did the approval queue or the Guard page change? The screenshots keep the version they were taken from. \`docs/MAINTENANCE.md\` says how to take new ones.
+          BODY
+          gh pr create --base main --head "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md" "${draft[@]}"
+          # GitHub starts no checks for a pull request opened with GITHUB_TOKEN.
+          gh workflow run ci.yml --ref "$BRANCH"

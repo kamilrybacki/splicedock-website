@@ -28,7 +28,7 @@
   --sheet-ink: oklch(0.17 0 0); /* foreground */
   --sheet-ink-2: oklch(0.44 0 0); /* muted-foreground */
   --go-ink: oklch(0.48 0.1 220); /* success */
-  --hold-ink: oklch(0.5 0.12 66); /* warning */
+  --hold-ink: oklch(0.52 0.13 58); /* warning */
   --stop-ink: oklch(0.52 0.19 25); /* destructive */
 
   /* The faceplate: the same cream with light falling on it from above. */

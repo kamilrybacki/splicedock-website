@@ -125,8 +125,8 @@ Expected: the four A records above, the same `docs` record as before, `200`, a `
 
 ## Publishing changes later
 
-Start **Deploy** by hand, or add a `push` trigger to `.github/workflows/deploy.yml` as its first comment
-shows. A deployment replaces the whole site at once.
+Every change on `main` is published once the checks pass. **Actions > Deploy > Run workflow** publishes again
+without a change. A deployment replaces the whole site at once.
 
 To go back to an earlier version, revert the commit and deploy again.
 
