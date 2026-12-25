@@ -1,5 +1,5 @@
 // Decides what the gateway does with one call. Pure functions, no DOM: tests/unit/gateway.test.ts
-// compares every agent and call pair with the answers a real Splicedock 8.0.0 gave.
+// compares every agent and call pair with the answers a real Splicedock gave.
 
 import { GH_POLICY, PAYMENT_RULE, SKILLS, type Agent, type Call, type PinId, type StageId } from './model';
 

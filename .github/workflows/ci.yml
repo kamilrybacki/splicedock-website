@@ -1,11 +1,11 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
-  # The deploy workflow runs these same checks first.
+  # The deploy workflow runs these same checks first, for every change on main.
   workflow_call:
+  # The release workflow starts them on the pull request it opens.
+  workflow_dispatch:
 
 permissions:
   contents: read

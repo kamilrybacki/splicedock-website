@@ -2,20 +2,22 @@
 
 ## When Splicedock releases a new version
 
-1. Record the answers again, see [`lab/README.md`](../lab/README.md). This also checks that the new version still
-   accepts the config file on the page, and that the admin UI still has the colours in `src/styles/tokens.css`:
+The workflow **New Splicedock release** looks for one every hour. It installs it in the lab, records the answers
+again, sets `VERSION` and `RELEASED`, compares the simulation with the new answers, and opens a pull request.
+Merging that publishes the site. To do the same here, run `npm ci && node scripts/new-release.mjs && npm test`.
 
-   ```bash
-   cd lab && npm install splicedock@NEW_VERSION --save-exact && npm run record
-   ```
+What is left for a person:
 
-2. Change `VERSION` and `RELEASED` in `src/data/site.ts`, and the file name in `tests/unit/gateway.test.ts`.
-   Delete the old recording.
-3. Run `npm test`. If it fails, the product answers differently now. Change `src/sim/gateway.ts`, never the
-   recording.
-4. Read the changelog against [`PRODUCT-FACTS.md`](PRODUCT-FACTS.md) and correct the page where needed.
-5. If the approval queue or the Guard page changed, take new screenshots, see below.
-6. `npm run build && npm run images`, look at `public/social.png`, commit, deploy.
+1. If the pull request is a draft that says "needs work", the product answers differently now, or the lab did not
+   finish. Change `src/sim/gateway.ts`, never the recording. The lab also checks that the new version accepts the
+   config file on the page and that the admin UI still has the colours in `src/styles/tokens.css`.
+2. Read the changelog against [`PRODUCT-FACTS.md`](PRODUCT-FACTS.md) and correct the page where needed.
+3. If the approval queue or the Guard page changed, take new screenshots, see below, and set `PICTURED` in
+   `src/data/site.ts`.
+4. If `public/social.png` should change, run `npm run build && npm run images`.
+
+A pull request that you close does not come back. GitHub stops scheduled workflows in a repository without changes
+for 60 days and writes an email first; **Actions > New Splicedock release > Enable workflow** starts it again.
 
 ## Changing the page
 

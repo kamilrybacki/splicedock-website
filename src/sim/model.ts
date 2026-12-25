@@ -1,5 +1,5 @@
 // The patchbay's configuration. It mirrors lab/splicedock.yaml, the file a real gateway ran with
-// when tests/fixtures/recorded-8.0.0.json was recorded. Change one and you must change both.
+// when tests/fixtures/recorded-<version>.json was recorded. Change one and you must change both.
 
 export type AgentId = 'claude-code' | 'codex' | 'cursor' | 'pi' | 'support-bot';
 export type CallId =

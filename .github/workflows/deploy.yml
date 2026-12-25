@@ -1,11 +1,9 @@
 name: Deploy
 
-# Publishes to GitHub Pages, and only when someone starts it: Actions > Deploy > Run workflow.
-# docs/DEPLOYMENT.md lists what has to be set up first. To publish every change on main, add:
-#
-#   push:
-#     branches: [main]
+# Publishes every change on main to GitHub Pages, once the checks pass. docs/DEPLOYMENT.md lists what had to be set up.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
