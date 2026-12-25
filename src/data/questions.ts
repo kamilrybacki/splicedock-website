@@ -31,7 +31,7 @@ export const QUESTIONS: readonly Question[] = [
   },
   {
     q: 'What happens while a call waits for approval?',
-    a: `<p>The agent gets an answer straight away: approval is required, and here is its id. It can wait for the decision with <code>approvals__wait</code>. After you approve, it repeats the same call and the call runs once. If any argument is different, it needs a new approval. If nobody answers in ten minutes, nothing runs. ${a(docs('policies', 'approval'), 'Policies and approvals')}.</p>`,
+    a: `<p>The agent gets an answer straight away: approval is required, and here is its id. It can wait for the decision with <code>approvals__wait</code>. After you approve, it repeats the same call. The approval covers that one call: if any argument is different, it needs a new one. If nobody answers in ten minutes, nothing runs. ${a(docs('policies', 'approval'), 'Policies and approvals')}.</p>`,
   },
   {
     q: 'Do too many tools fill up the context?',

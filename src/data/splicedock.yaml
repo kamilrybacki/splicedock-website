@@ -25,7 +25,7 @@ tools:
   - type: http
     namespace: pay
     name: send
-    description: Send a payment
+    description: Send a payment. Give amount as a plain number.
     method: POST
     url: https://pay.example.com/send
     params:
