@@ -18,7 +18,7 @@ interface Run {
   rejected?: { wait: string; audit: unknown[] };
 }
 
-const recorded = JSON.parse(readFileSync(new URL('../fixtures/recorded-7.7.2.json', import.meta.url), 'utf8')) as { runs: Run[] };
+const recorded = JSON.parse(readFileSync(new URL('../fixtures/recorded-8.0.0.json', import.meta.url), 'utf8')) as { runs: Run[] };
 const VARIANTS: Record<string, { call: string; args: Record<string, unknown> }> = {
   'send-payment-small': { call: 'send-payment', args: { amount: 40 } },
   'send-payment-limit': { call: 'send-payment', args: { amount: 100 } },
@@ -27,7 +27,7 @@ const VARIANTS: Record<string, { call: string; args: Record<string, unknown> }> 
 // The lab also has a profile that is Claude Code's with two pins pulled.
 const PULLED: Agent = { ...agentById('claude-code'), id: 'pins-pulled' as Agent['id'], pins: ['gh', 'pay', 'billing', 'notes', 'code mode'] };
 
-describe('the patchbay answers like Splicedock 7.7.2', () => {
+describe('the patchbay answers like Splicedock 8.0.0', () => {
   it('covers every agent and call, and every decision', () => {
     for (const agent of AGENTS)
       for (const call of CALLS) {

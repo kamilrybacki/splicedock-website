@@ -1,5 +1,5 @@
 // Decides what the gateway does with one call. Pure functions, no DOM: tests/unit/gateway.test.ts
-// compares every agent and call pair with the answers a real Splicedock 7.7.2 gave.
+// compares every agent and call pair with the answers a real Splicedock 8.0.0 gave.
 
 import { GH_POLICY, PAYMENT_RULE, SKILLS, type Agent, type Call, type PinId, type StageId } from './model';
 
@@ -17,7 +17,7 @@ export interface StageResult {
 
 export interface AuditEntry {
   readonly tool: string;
-  readonly decision: 'allow' | 'deny';
+  readonly decision: 'allow' | 'deny' | 'approval';
   readonly rule?: string;
   readonly argv_len: number;
 }
@@ -197,7 +197,7 @@ export function route(agent: Agent, call: Call, options: Options = {}): Trace {
   // 3. A held call has not run. The agent gets an id, and repeats the same call once a person approved it.
   if (verdict.action === 'approval') {
     add('policy', 'pass', verdict.note);
-    const held: AuditEntry = { tool: auditTool, decision: 'deny', rule: verdict.auditRule!, argv_len: argvLen };
+    const held: AuditEntry = { tool: auditTool, decision: 'approval', rule: verdict.auditRule!, argv_len: argvLen };
     if (options.decision !== 'approved') {
       const rejected = options.decision === 'rejected';
       add('approval', rejected ? 'stop' : 'hold', rejected ? 'You rejected it' : verdict.level === 'strong' ? 'Waiting for a security key' : 'Waiting for you');

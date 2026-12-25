@@ -193,6 +193,7 @@
 .paper th, .paper td { padding: 0.28rem 0.5rem 0.28rem 0; border-bottom: 1px dotted #a3a3a3; vertical-align: top; }
 .paper th:last-child, .paper td:last-child { padding-right: 0; text-align: right; }
 .paper td[data-decision='allow'] { color: var(--go-ink); }
+.paper td[data-decision='approval'] { color: var(--hold-ink); }
 .paper td[data-decision='deny'] { color: var(--stop-ink); }
 .paper .none td { color: var(--sheet-ink-2); font-family: var(--sans); font-size: 0.875rem; letter-spacing: 0; }
 .paper .fresh td { animation: print 0.42s steps(7) both; }

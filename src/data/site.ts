@@ -3,8 +3,8 @@ export const DOCS = 'https://docs.splicedock.dev';
 export const REPO = 'https://github.com/kamilrybacki/splicedock';
 export const NPM = 'https://www.npmjs.com/package/splicedock';
 /** Bump together with lab recordings: see docs/MAINTENANCE.md. */
-export const VERSION = '7.7.2';
-export const RELEASED = '2026-12-22';
+export const VERSION = '8.0.0';
+export const RELEASED = '2026-12-25';
 export const IMAGE = `ghcr.io/kamilrybacki/splicedock:v${VERSION}`;
 export const RELEASE_NOTES = `${REPO}/releases/tag/v${VERSION}`;
 

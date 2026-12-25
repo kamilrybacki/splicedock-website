@@ -1,5 +1,5 @@
 {
- "gateway": "splicedock 7.7.2",
+ "gateway": "splicedock 8.0.0",
  "note": "A real gateway with stub tools. Ids, hashes and times are normalised.",
  "runs": [
   {
@@ -14,7 +14,7 @@
    "audit": [
     {
      "tool": "send",
-     "decision": "deny",
+     "decision": "approval",
      "rule": "args_policy.big-payment",
      "argv_len": 1
     }
@@ -250,7 +250,7 @@
    "audit": [
     {
      "tool": "gh",
-     "decision": "deny",
+     "decision": "approval",
      "rule": "approval_subcommand_paths",
      "argv_len": 4
     }
@@ -497,7 +497,7 @@
    "audit": [
     {
      "tool": "gh",
-     "decision": "deny",
+     "decision": "approval",
      "rule": "approval_subcommand_paths",
      "argv_len": 4
     }
@@ -677,7 +677,7 @@
    "audit": [
     {
      "tool": "gh",
-     "decision": "deny",
+     "decision": "approval",
      "rule": "approval_subcommand_paths",
      "argv_len": 4
     }
@@ -978,7 +978,7 @@
    "audit": [
     {
      "tool": "send",
-     "decision": "deny",
+     "decision": "approval",
      "rule": "args_policy.big-payment",
      "argv_len": 1
     }

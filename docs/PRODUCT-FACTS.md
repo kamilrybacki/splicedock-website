@@ -1,7 +1,7 @@
 # Product facts
 
-What the website may say about Splicedock, and where the proof is. Checked against release 7.7.2
-(22 December 2026). Paths are in the [`splicedock`](https://github.com/kamilrybacki/splicedock) repository.
+What the website may say about Splicedock, and where the proof is. Checked against release 8.0.0
+(25 December 2026). Line numbers are from 7.7.2 and may have moved. Paths are in the [`splicedock`](https://github.com/kamilrybacki/splicedock) repository.
 **Lab** means a real gateway gave that answer, see `lab/` and `tests/fixtures/`.
 
 ## What it is
@@ -39,7 +39,7 @@ audit log. **Lab**
 | --- | --- |
 | The agent gets "approval required" at once. The call is not left hanging | **Lab** |
 | The agent waits with `approvals__wait` and repeats the call itself | `src/services/mcp/adapters/express/tools/builtin.ts:66`, **Lab** |
-| The queue shows a command as it is. Of other arguments it shows a preview: secrets masked, long values cut | `src/services/policy/args/preview.ts:31`, `src/services/approvals/adapters/fastify/page.ts` |
+| The queue shows a command as it is. Of other arguments it shows all, with values that look like secrets hidden | `src/services/policy/args/preview.ts:31`, `src/services/approvals/adapters/fastify/page.ts` |
 | An approval is for one caller, tool and exact arguments, works once and ends after ten minutes at most | `src/services/approvals/base.ts:131`, `src/config/schema.ts:700`, **Lab** |
 | A rejection adds no second entry to the audit log. An approved command adds one entry when it runs, an approved call with argument rules two | **Lab** |
 | `require_strong` is set per tool. `gh repo delete` always needs it | `src/config/schema.ts:242`, `src/services/policy/cli/profiles/gh.ts:203`, **Lab** |
@@ -52,6 +52,7 @@ audit log. **Lab**
 | Keys come from the environment, Vault or a helper that issues short-lived tokens per profile | `docs/web/pages.mjs:281`, **Lab** |
 | Values from the environment and Vault are read on every call. Issued tokens are kept until they expire | `src/services/secrets/broker.ts:119` |
 | An injected secret of eight characters or more is removed from the output of `cli_passthrough` tools if it appears there as it is. Answers of HTTP and `cli` tools are passed on unchanged | `src/services/tools/adapters/cli/passthrough.ts:397`, `redact.ts` |
+| The decision is `allow`, `deny`, or `approval` for a held call (since 8.0.0) | **Lab** |
 | The audit log has time, tool, decision, rule, number of arguments and request id. Never the arguments, the agent or the approver | `src/services/audit/base.ts:9` |
 | It keeps about the latest 2,000 entries. Allowed commands are in it only with `audit: true` | `src/services/audit/base.ts:33`, **Lab** |
 | Not in it: tools outside the profile, skill calls, the approve or reject decision itself | **Lab** |
@@ -79,11 +80,12 @@ audit log. **Lab**
 
 ## Do not say
 
-- "Swipe to approve" or "push notifications". `/admin/swipe` now redirects to the approvals page
+- "Swipe to approve". `/admin/swipe` redirects to the approvals page
   (`src/services/admin/adapters/fastify/web.ts:73`).
+- "Push notifications" without saying that they need VAPID keys in the configuration.
 - "Passkey approval". Synced passkeys are refused.
 - "Threat feeds check every call", or hosts and packages in a tool list. They are optional, only part of MCP Guard,
-  and compared with the server's own address. Leave threat.cafe out: it lists packages, which 7.7.2 does not compare.
+  and compared with the server's own address. Leave threat.cafe out: it lists packages, which 8.0.0 does not compare.
 - "The agent can never see the credential". It is not given to the agent, but an HTTP API that repeats it in an
   answer would show it.
 - "Checks the arguments of every call". Arguments are checked only against the rules someone wrote.

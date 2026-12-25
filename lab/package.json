@@ -12,7 +12,7 @@
     "@simplewebauthn/server": "14.1.0",
     "express": "5.3.0",
     "reflect-metadata": "0.2.2",
-    "splicedock": "7.7.2",
+    "splicedock": "8.0.0",
     "zod": "4.6.7"
   }
 }
