@@ -1,5 +1,5 @@
 {
- "gateway": "splicedock 8.0.0",
+ "gateway": "splicedock 8.2.1",
  "note": "A real gateway with stub tools. Ids, hashes and times are normalised.",
  "runs": [
   {
@@ -316,16 +316,6 @@
      "body": {
       "name": "lookup_product",
       "arguments": {
-       "sku": "P-100"
-      }
-     }
-    },
-    {
-     "backend": "catalog",
-     "headers": {},
-     "body": {
-      "name": "lookup_product",
-      "arguments": {
        "sku": "P-101"
       }
      }
@@ -337,6 +327,16 @@
       "name": "lookup_product",
       "arguments": {
        "sku": "P-102"
+      }
+     }
+    },
+    {
+     "backend": "catalog",
+     "headers": {},
+     "body": {
+      "name": "lookup_product",
+      "arguments": {
+       "sku": "P-100"
       }
      }
     }
